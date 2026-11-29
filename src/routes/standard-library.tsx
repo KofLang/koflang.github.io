@@ -52,6 +52,11 @@ const capabilities: { name: string; status: Status; note: string }[] = [
     note: "File, Path e Directory; texto UTF-8 e erros consistentes. Nos três targets. Desde a 0.7.0, `File(p).createNew(): Bool` cria atomicamente (O_EXCL) — fecha o race TOCTOU do `ZipReader.extractTo` (#854).",
   },
   {
+    name: "terminal (kof.term)",
+    status: "in-development",
+    note: "Chegou ao lab em 28/11 (§1256 — fecha o gap #1182) e AINDA NÃO está em nenhuma release: sai com a 0.8.2+. Biblioteca sobre a FFI da libc, sem `foreign module` no código do usuário: `isTerminal`/`size`/`enterRaw`/`exitRaw`/`readKey`/`writeText`/`cursorTo`/`hide`/`show`, com o termios guardado campo a campo no estado do módulo (o `Buffer(U8)` só cruza a assinatura do extern). Prova em PTY real no JVM e no Native — tecla crua decodificada, cursor, restore; sem TTY, degrada com o código nomeado TERM001 (o padrão do PROC001). No JS a face é FFI001 (recusa nomeada), o gap aberto do módulo.",
+  },
+  {
     name: "JSON",
     status: "available",
     note: 'Encode/decode tipado; objetos no JVM/JS, arrays tipados incluídos. NATIVE002-stdlib: JSON encode/decode completo no riscv64/aarch64. Desde a 0.7.3, `json.decode` com shape ERRADO é erro de runtime nomeado JSN006 (#1103) — incluindo nos CAMPOS em qualquer profundidade (`Box(List<Item>)` com `{"items": {}}` nomeia o erro em vez de imprimir 0; #1128).',
