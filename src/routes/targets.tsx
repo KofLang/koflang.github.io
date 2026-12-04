@@ -9,7 +9,7 @@ export const Route = createFileRoute("/targets")({
       {
         name: "description",
         content:
-          "JVM, Native (x86_64, riscv64, aarch64), KofJS, Android e KofScript: um único frontend de linguagem, Kof IR e backends dedicados. Kof não é um transpiler. KofScript é execução direta.",
+          "JVM, Native (x86_64, riscv64, aarch64; macos em desenvolvimento), KofJS, Android e KofScript: um único frontend de linguagem, Kof IR e backends dedicados. Kof não é um transpiler. KofScript é execução direta.",
       },
       { property: "og:title", content: "Targets — Kof" },
       {
@@ -130,6 +130,21 @@ Executable`}</Ascii>
   ELF (qemu)
   ↓
   qemu`}</Ascii>
+          </Card>
+
+          <Card title="Native — macOS (native.mac)" status="in-development">
+            <p>
+              Um terceiro shell nativo, ainda <strong>só no lab, sem release</strong> (03/12):{" "}
+              <span className="font-mono">native.mac</span> (MACOS_X64) entrou na matriz como target
+              de primeira classe — mesmo emissor x86-64 e costura{" "}
+              <span className="font-mono">kof_plat_*</span> com o perfil Mach-O + libSystem
+              implícito no target, e o ratchet da costura em zero. A linkagem Mach-O real acontece
+              no próprio host Linux via toolchain zig (artefato MH_MAGIC_64 contra a libSystem); sem
+              toolchain a recusa é a honesta NATIVE004. <span className="font-mono">kof run</span>{" "}
+              fora de um host Apple recusa pelo nome — executar pede um runner macos-14 real, e a
+              face arm64 é a próxima linha. No perfil macOS: FFI/extern recusam com NATIVE006 e
+              DB/ORM com DB001; concorrência, pow e sockets funcionam pela libSystem.
+            </p>
           </Card>
 
           <Card title="KofC — C subset" status="available">
