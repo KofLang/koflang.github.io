@@ -141,9 +141,11 @@ Executable`}</Ascii>
               implícito no target, e o ratchet da costura em zero. A linkagem Mach-O real acontece
               no próprio host Linux via toolchain zig (artefato MH_MAGIC_64 contra a libSystem); sem
               toolchain a recusa é a honesta NATIVE004. <span className="font-mono">kof run</span>{" "}
-              fora de um host Apple recusa pelo nome — executar pede um runner macos-14 real, e a
-              face arm64 é a próxima linha. No perfil macOS: FFI/extern recusam com NATIVE006 e
-              DB/ORM com DB001; concorrência, pow e sockets funcionam pela libSystem.
+              fora de um host Apple recusa pelo nome — executar pede um runner macos-14 real. A face
+              arm64 já saiu do papel no lab: o texto real do native.arm é traduzido e montado como
+              Mach-O arm64 pela toolchain zig — restando linkar e rodar, que pedem a costura arm64
+              primeiro. No perfil macOS: FFI/extern recusam com NATIVE006 e DB/ORM com DB001;
+              concorrência, pow e sockets funcionam pela libSystem.
             </p>
           </Card>
 
