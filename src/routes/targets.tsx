@@ -134,9 +134,12 @@ Executable`}</Ascii>
 
           <Card title="Native — macOS (native.mac)" status="in-development">
             <p>
-              Um terceiro shell nativo, ainda <strong>só no lab, sem release</strong> (03/12):{" "}
-              <span className="font-mono">native.mac</span> (MACOS_X64) entrou na matriz como target
-              de primeira classe — mesmo emissor x86-64 e costura{" "}
+              Um terceiro shell nativo: <span className="font-mono">native.mac</span> (MACOS_X64)
+              entrou na matriz na lab em 03/12 e <strong>saiu na release 0.9.0 (25/12)</strong> — o{" "}
+              <span className="font-mono">kof-cli-0.9.0.jar</span> do macOS x86_64 carrega o target;
+              o que o fecho do #1135 declarou como fronteira é a EXECUÇÃO de um programa compilado
+              para native.mac em hardware Apple — ela segue <strong>Em desenvolvimento</strong>. O
+              target compartilha o mesmo emissor x86-64 e costura{" "}
               <span className="font-mono">kof_plat_*</span> com o perfil Mach-O + libSystem
               implícito no target, e o ratchet da costura em zero. A linkagem Mach-O real acontece
               no próprio host Linux via toolchain zig (artefato MH_MAGIC_64 contra a libSystem); sem

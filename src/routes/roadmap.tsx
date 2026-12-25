@@ -74,7 +74,7 @@ function RoadmapPage() {
         index="02"
         eyebrow="Versionamento"
         title="MAJOR.MINOR.PATCH — e o pontinho da vergonha."
-        lead="A regra de evolução é simples: major releases > major fixes > bugfixes. A primeira release estável, a 0.1.0, já foi lançada — a 0.5.0-beta foi mergeada em main (27/09), a 0.6.0 é release oficial (11/10) e a linha de patch 0.6.1→0.6.2→0.6.3→0.6.4→0.6.5→0.6.6→0.6.7→0.6.8→0.6.9→0.6.10 foi publicada pela auto-cascade em ~21 dias (a 0.6.5 precisou de 3 tentativas de CI, a 0.6.10 de 2 — cada recusa virou um fix root-caused; as demais passaram de primeira); e a menor 0.7.0 saiu na sequência (02/11) por ordem da mantenedora — a linha 0.6.x encerra na 0.6.10; a patch 0.7.1 chegou em 04/11 com TLS de produção na JVM, a 0.7.2 em 05/11 restaurou o corte de primeira (o fix de sequenciamento segurou) e a 0.7.3 em 15/11 saiu com zero open 1.0-blocks — o #1134 reclassificado com a limitação declarada loud, não waiveada; a 0.8.0 saiu em 19/11 (no 3º dispatch, cada recusa um fix real do gate) e traz o SIGBUS do #1134 IMPLEMENTADO, não documentado."
+        lead="A regra de evolução é simples: major releases > major fixes > bugfixes. A primeira release estável, a 0.1.0, já foi lançada — a 0.5.0-beta foi mergeada em main (27/09), a 0.6.0 é release oficial (11/10) e a linha de patch 0.6.1→0.6.2→0.6.3→0.6.4→0.6.5→0.6.6→0.6.7→0.6.8→0.6.9→0.6.10 foi publicada pela auto-cascade em ~21 dias (a 0.6.5 precisou de 3 tentativas de CI, a 0.6.10 de 2 — cada recusa virou um fix root-caused; as demais passaram de primeira); e a menor 0.7.0 saiu na sequência (02/11) por ordem da mantenedora — a linha 0.6.x encerra na 0.6.10; a patch 0.7.1 chegou em 04/11 com TLS de produção na JVM, a 0.7.2 em 05/11 restaurou o corte de primeira (o fix de sequenciamento segurou) e a 0.7.3 em 15/11 saiu com zero open 1.0-blocks — o #1134 reclassificado com a limitação declarada loud, não waiveada; a 0.8.0 saiu em 19/11 (no 3º dispatch, cada recusa um fix real do gate) e traz o SIGBUS do #1134 IMPLEMENTADO, não documentado; a 0.8.1 em 23/11 levou o Native do macOS do M-2 ao M-6, e a 0.9.0 em 25/12 zerou os 1.0-blocks na véspera do corte — 23 issues fechadas com prova executada numa noite — levando kof.quantum, kof.term e o servidor local seguro de lab para release."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="rounded-md border border-border bg-surface p-5">
@@ -92,7 +92,7 @@ function RoadmapPage() {
               <span className="font-mono">auto-cascade</span>: avaliação automática
               lab→testing→stable→prerelease com guarda fail-closed (só promove o que foi medido). Os
               cortes 0.6.0, 0.6.1, 0.6.2, 0.6.3, 0.6.4, 0.6.5, 0.6.6, 0.6.7, 0.6.8, 0.6.9, 0.6.10,
-              0.7.0, 0.7.1, 0.7.2, 0.7.3, 0.8.0 e 0.8.1 já rodaram nesse pipeline — incluindo
+              0.7.0, 0.7.1, 0.7.2, 0.7.3, 0.8.0, 0.8.1 e 0.9.0 já rodaram nesse pipeline — incluindo
               recusas honestas do gate: a 0.6.3 quando o ES module do runtime saiu com export
               duplicado (re-cortada no dia seguinte); a 0.6.5, cujas tags só saíram na 3ª tentativa
               de CI em 16/10; a 0.6.10, cujo 1º CI recusou por um teste FLAKE do harness

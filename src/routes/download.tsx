@@ -62,9 +62,12 @@ function DownloadPage() {
           ))}
         </div>
         <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          Os downloads apontam para as releases oficiais no GitHub (0.8.1, publicada 23/11, com
-          artefatos para Linux x86_64, macOS arm64, macOS x86_64 e Windows x86_64 + SHA256SUMS).
-          Nenhum link de build inexistente é publicado aqui.
+          Os downloads apontam para as releases oficiais no GitHub. A Latest é a 0.9.0, publicada
+          25/12 com artefatos e SHA256SUMS para Linux x86_64 e macOS x86_64 — o CI recusou o Windows
+          (validação do zip sem unzip no runner; conserto já na lab) e cancelou o macOS arm64, então
+          nessas duas plataformas o último artefato oficial segue sendo a 0.8.1, de 23/11 (publicada
+          nas 4), enquanto não houver re-dispatch. Nenhum link de build inexistente é publicado
+          aqui.
         </p>
         <CodeBlock
           className="mt-6"
@@ -156,16 +159,16 @@ function DownloadPage() {
           showLineNumbers={false}
           code={`$ kof info
 
-Kof 0.8.1
+Kof 0.9.0
 Release channel: beta
 Tooling API: 21
 OS: linux
 Arch: x86_64
 Target: linux-x86_64
 JVM: Eclipse Adoptium 25.x (embedded)
-Compiler: 0.8.1
-Runtime: 0.8.1
-Stdlib: 0.8.1
+Compiler: 0.9.0
+Runtime: 0.9.0
+Stdlib: 0.9.0
 Targets: jvm, native, native.risc, native.arm, js, android (+ script, kof c)
 LSP: available
 Editor support: available

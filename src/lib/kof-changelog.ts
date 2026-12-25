@@ -1,6 +1,6 @@
 /**
  * kof-changelog — histórico versão a versão curado a partir do
- * CHANGELOG.md / CHANGELOG.pt_BR.md oficiais em KofLang/Kof4j (0.0.3 → 0.8.1).
+ * CHANGELOG.md / CHANGELOG.pt_BR.md oficiais em KofLang/Kof4j (0.0.3 → 0.9.0).
  * Uma entrada por release documentada; `items` são resumos fiéis dos registros
  * da seção (os registros completos vivem no changelog do repositório).
  */
@@ -13,9 +13,22 @@ export type ChangelogRelease = {
 
 export const KOF_CHANGELOG: ChangelogRelease[] = [
   {
+    version: "0.9.0",
+    date: "25/12",
+    tag: "Latest",
+    items: [
+      "publicada 25/12 como MINOR por D-VERSIONING-RELEASE — o que era o patch planejado 0.8.2 virou 0.9.0 porque a superfície pública nova é contratada: kof.quantum (V1+2.0 na mesma tacada), kof.term, prazos cooperativos de tempo e o servidor local seguro. A cadeia do corte foi lab→testing (PR #1244)→stable (PR #1245, tip `4d465677c`); o carimbo 33 (`917abedc8`) foi o juiz. Honestidade de plataforma: a 0.9.0 saiu para linux-x86_64 e macos-x86_64 (+ SHA256SUMS) — o job do windows recusou na validação do zip (falta de unzip no runner; conserto `13cb3bb3f` já na lab) e o macos-arm64 foi cancelado pelo fail-fast, então essas duas plataformas seguem servidas pela 0.8.1 enquanto não houver re-dispatch; a main ainda está em `a51b656af` (0.8.1): o corte saiu da stable sem merge para a main",
+      "ZERO 1.0-blocks na publicação: os dois últimos fecharam na véspera do corte, com prova executada — #1135 (21:28Z) como emissor pousado, com a bateria macOS x86-64 em 83 passes e o Mach-O de programa inteiro linkando via zig no host Linux, e #1208 (20:14Z) com as três faces re-medidas CLEAN e pinadas em `5ec2ea3a9`. A régua de abertas caiu de 33 para 10 numa noite: 23 issues fechadas entre 17:33Z e 22:07Z de 24/12, e a classificação das 21 restantes levou o gate de 42 violações a 0",
+      "kof.quantum 2.0 chegou à release: matrizes de densidade, ruído de Kraus, métricas quânticas, otimizador 2.0, portas multi-controladas gerais, tomografia, backends plugáveis com orçamento de memória, semeadura reproduzível e os algoritmos Bernstein-Vazirani, QPE, teletransporte, superdense e Simon — sobre o V1 que entra junto (aritmética complexa, qubits/qutrits/registradores, catálogo de portas, IR de circuitos, simulador por vetor de estado com medição pela regra de Born, ponte Troolean, Deutsch-Jozsa/Grover/QFT). Tudo em Kof puro sobre `math` + `kof.random`, sem FFI; prova `QuantumE2ETest` e `Quantum2E2ETest` no JVM e no Script",
+      "o servidor local seguro fecha o dossiê #1239 todo na JVM: `app.listenSecure(host, port)` com bind por interface (self-signed, PEM e SNI; `0.0.0.0` segue default), mTLS com CA própria via `app.listenSecureMtls(port, certPem, keyPem, clientCaPem)` (WebMtlsE2ETest 3/3), limite de corpo `app.configure(maxBodyBytes, n)` com 413 antes de ler (WebBodyLimitE2ETest 2/2), prazos cooperativos `time.deadline(ms)`/`deadlineExpired`/`deadlineRemaining`/`cancelDeadline` (TIME006 nomeado no Native/JS) e escrita durável anti-TOCTOU `File.writeTextDurable` com `File.fsync`/`File.readTextNoFollow` (NAT006 no Native, IOJS001 no JS)",
+      "leva de fixes que sai com a release: `main(args)` recebe os argumentos no nativo (`519699f69`, #1231), `print` dá flush antes do `readLine` na JVM (`e58e006cf`, #1232), for-in sobre `List<Double>` para de gerar VerifyError (#1233), `time.formatInstantIso` fica byte-idêntica no nativo x86-64 (`e146c37fa`; JS e cross riscv64/aarch64 seguem nomeados TIME005), `charAt(i)` volta a ser O(1) com o cache ASCII no cabeçalho da string (#1237, ~100x), `json.encode` de record de outro pacote devolve os campos no nativo (`b668bf160`, #1240), o lexer e a gramática TextMate do VS Code se sincronizam (#1234, conteúdo do PR #1235 absorvido em `2a40cc88f`) e o corpo HTTP nativo decodifica UTF-8 de forma tolerante (`71c4f8e6d`)",
+      "estado honesto na publicação: 10 issues abertas e ZERO 1.0-blocks — sobraram os gaps `1.0-outside` (#1155, #1157–#1163), as `post-1.0` (#1108 elvis, #1221 escopo da CONC0xx) e os PRs ainda não pousados (#1223, #1235). O Native no macOS é o front honesto que o fecho do #1135 declara: o emissor e o link Mach-O x86-64 estão na release, mas rodar programa nativo em hardware Apple pede o runner macos-14 (M-7), e o arm64 pede os corpos da costura que ainda fala svc",
+    ],
+  },
+  {
     version: "0.8.1",
     date: "23/11",
-    tag: "Latest",
+    tag: "publicada 23/11",
     items: [
       "publicada 23/11 nas 4 plataformas (releases às 13:17Z; tag `a51b656af` = tip da main, 362 commits desde a 0.8.0). O corte foi re-dispatchado duas vezes, e as duas recusas foram bugs do próprio CI da release, não flake: a 1ª pelo #1193 (`kof run --target wasi` no host `node:wasi` vazava o `ExperimentalWarning` do node para o stdout do PROGRAMA, porque o CLI funde stderr em stdout — o bug só aparece onde o wasmtime falta, então um host de dev nunca o vê) e a 2ª pelo #1194 (o fixture do `Sdl3BackendE2ETest` instalava só a lib `game`; o import transitivo `image.Raster` dava PKG006 e mascarava a recusa FFI001 que a face mede). Os dois fecharam RED-first, e o dispatch final (`45164049069`) passou com os 5 jobs verdes — o validate de candidato e as 4 embalagens",
       "o Native no macOS deu o maior salto do ciclo: o M-2 a M-6 pousaram NA release. O M-3 leva o allocator para `mmap`/`munmap` da libSystem com as TRÊS diferenças do Darwin medidas (a 4ª flag em `%rcx`, as flags `0x1042`, `MAP_FAILED=-1`); o M-4 migra o TLS da cadeia de exceções para uma pthread key e a recusa `NATIVE005` fica MUDA — o perfil macOS não tem mais nenhuma face ELF-only; o M-5 troca o futex pela API ulock do Darwin (`__ulock_wait`/`__ulock_wake`, medida na fonte do XNU) e o id de thread por `pthread_threadid_np`; o M-6 leva stat, rede, io e o relógio do `kof.http` (que pedia o clock id do Linux) pela costura. A fronteira honesta: o perfil compila um hello até o LINK, e linkar e rodar pedem o runner do M-7 num host macos-14 de verdade",
