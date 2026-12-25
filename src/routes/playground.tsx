@@ -47,7 +47,6 @@ export const Route = createFileRoute("/playground")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://koflang.github.io/playground" },
-      { property: "og:image", content: "https://koflang.github.io/kof.png" },
     ],
     links: [{ rel: "canonical", href: "https://koflang.github.io/playground" }],
   }),
