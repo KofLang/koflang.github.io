@@ -804,8 +804,11 @@ $ kof version`}
               Diagnostics reais do frontend, hover, completion, references e rename.
             </Card>
             <Card title="Testes (kof test)" status="available" />
-            <Card title="Debugger (kof debug)" status="in-development">
-              DAP entregue — paridade entre os alvos e extensão VS Code no ticket #1157.
+            <Card title="Debugger (kof debug)" status="available">
+              DAP no JVM (JDWP) e no Native (gdb/MI sobre o DWARF Kof), mais a extensão VS Code via{" "}
+              <span className="font-mono">kof editor install vscode</span>. O residual é o DAP no JS
+              (recusa honesta). O ticket #1157 fechou 30/12 com prova (
+              <span className="font-mono">KofDebugNativeDapTest</span> 7/7).
             </Card>
             <Card title="Benchmarks (kof bench)" status="available">
               Harness com baselines e gate de regressão no CI.
@@ -914,7 +917,7 @@ $ kof version`}
         index="16"
         eyebrow="Roadmap"
         title="Sem datas falsas. Apenas estado."
-        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos — alimentado pelo estado real do repositório. Versionamento MAJOR.MINOR.PATCH; a 0.1.0 saiu 25/08, a 0.2.0-beta 27/08, a 0.4.0-beta 14/09, a 0.5.0-beta mergeada em main (27/09) e a 0.6.0 é release oficial desde 11/10, e a linha de patch 0.6.1→0.6.2→0.6.3→0.6.4→0.6.5→0.6.6→0.6.7→0.6.8→0.6.9→0.6.10 rodou no auto-cascade por commit; a menor 0.7.0 veio na sequência, por ordem da mantenedora, a 0.7.1 chegou em 04/11, a 0.7.2 em 05/11, a 0.7.3 em 15/11, a 0.8.0 em 19/11, a 0.8.1 em 23/11 e a 0.9.0 em 25/12 — este MINOR zerou os 1.0-blocks na véspera do corte (Latest ao vivo: 0.9.0, 25/12; artefatos linux-x86_64 e macos-x86_64)."
+        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos — alimentado pelo estado real do repositório. Versionamento MAJOR.MINOR.PATCH; a 0.1.0 saiu 25/08, a 0.2.0-beta 27/08, a 0.4.0-beta 14/09, a 0.5.0-beta mergeada em main (27/09) e a 0.6.0 é release oficial desde 11/10, e a linha de patch 0.6.1→0.6.2→0.6.3→0.6.4→0.6.5→0.6.6→0.6.7→0.6.8→0.6.9→0.6.10 rodou no auto-cascade por commit; a menor 0.7.0 veio na sequência, por ordem da mantenedora, a 0.7.1 chegou em 04/11, a 0.7.2 em 05/11, a 0.7.3 em 15/11, a 0.8.0 em 19/11, a 0.8.1 em 23/11 e a 0.9.0 em 25/12 — este MINOR zerou os 1.0-blocks na véspera do corte (0.9.0 publicada em 25/12 nas quatro plataformas como pré-release e, desde 31/12, com o corte final sem data kof-0.9.0-&lt;target&gt; publicado para linux-x86_64, macOS x86_64 e Windows x86_64 — o selo Latest do GitHub já na 0.9.0, e o pacote macos-arm64 na fila do runner — depois do fix do DBG1276 no PR #1271)."
       >
         <div className="grid items-start gap-4 lg:grid-cols-3">
           <Card title="Concluído" status="available">

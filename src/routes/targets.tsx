@@ -108,8 +108,10 @@ Executable`}</Ascii>
             (HttpServer via GraalJS + KofJsWebQueue — WEB001 básico fechado 03/09), Long como BigInt
             e concorrência real via async/await/Promise (CONC003) já funcionam. No servidor web: as
             rotas, o `listen` e os helpers de contexto (param/query/header/body/method/path —
-            WEB001-T1, 13/09) e o SSE handler-scoped (16/09) estão FECHADOS. Residual real: `app.ws`
-            (WebSocket — WEB004) e TLS (WEB002). A plataforma web no browser é a próxima fase.
+            WEB001-T1, 13/09) e o SSE handler-scoped (16/09) estão FECHADOS; a 0.9.0 (25/12) trouxe
+            o TLS do servidor (`app.listenSecure(port)` self-signed e `(port, certPem, keyPem)`).
+            Residual real: `app.ws` (WebSocket — WEB004) e SNI/mTLS (WEB002). A plataforma web no
+            browser é a próxima fase.
           </Card>
 
           <Card title="Native — riscv64 / aarch64" status="available">

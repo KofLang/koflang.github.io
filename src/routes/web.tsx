@@ -78,11 +78,14 @@ $ kof serve app.kf --port 8080`}
               de CR/LF como na JVM), expõe o contexto (<span className="font-mono">method()</span>/
               <span className="font-mono">path()</span>) e casa rota por SEGMENTO, capturando{" "}
               <span className="font-mono">:id</span> via <span className="font-mono">param()</span>.
-              Residual no Native: TLS, keep-alive e ws/sse (WEB002); no cross riscv64/aarch64 o
-              servidor inteiro é NAT007. No KofJS, o residual real é{" "}
-              <span className="font-mono">app.ws</span> (WEB004) e TLS (WEB002) — rotas, SSE
-              handler-scoped e path params já estão fechados. JSON tipado (json.decode&lt;User&gt;)
-              nos três targets.
+              No Native, a 0.9.0 (25/12) fechou keep-alive e pipelining no x86-64; o residual é TLS
+              e ws/sse (WEB002) e, no cross riscv64/aarch64, o servidor inteiro é NAT007. No KofJS,
+              a 0.9.0 trouxe o TLS do servidor (
+              <span className="font-mono">app.listenSecure(port)</span> self-signed e{" "}
+              <span className="font-mono">app.listenSecure(port, certPem, keyPem)</span>), com
+              SNI/mTLS ainda WEB002; o residual real é <span className="font-mono">app.ws</span>{" "}
+              (WEB004) — rotas, SSE handler-scoped e path params já estão fechados. JSON tipado
+              (json.decode&lt;User&gt;) nos três targets.
               <br />
               Desde a 0.7.3: <span className="font-mono">remoteAddr()</span> no contexto da rota
               (#1110 — o handler lê o peer TCP),{" "}
@@ -113,7 +116,7 @@ $ kof serve app.kf --port 8080`}
         index="03"
         eyebrow="Objetivo"
         title="Frontend, backend, database, auth, messaging e async com pouquíssimos arquivos de código de negócio."
-        lead="Esse é o objetivo de longo prazo da plataforma, e ele ainda não está entregue. O que existe hoje: backends JVM e Native estáveis, servidor web real na JVM (com OAuth2 + app.security), servidor base no KofJS e HTTP/1.1 asm no Native, com gaps residual nomeados (WEB002/WEB001)."
+        lead="Esse é o objetivo de longo prazo da plataforma, e ele ainda não está entregue. O que existe hoje: backends JVM e Native estáveis, servidor web real na JVM (com OAuth2 + app.security), servidor no KofJS (com TLS desde a 0.9.0) e HTTP/1.1 asm no Native (com keep-alive e pipelining no x86-64), com gaps residuais nomeados (WEB002/WEB003/WEB004)."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card title="HTTP deve ser simples" status="available" />

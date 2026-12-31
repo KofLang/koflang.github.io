@@ -62,12 +62,16 @@ function DownloadPage() {
           ))}
         </div>
         <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          Os downloads apontam para as releases oficiais no GitHub. A Latest é a 0.9.0, publicada
-          25/12 com artefatos e SHA256SUMS para Linux x86_64 e macOS x86_64 — o CI recusou o Windows
-          (validação do zip sem unzip no runner; conserto já na lab) e cancelou o macOS arm64, então
-          nessas duas plataformas o último artefato oficial segue sendo a 0.8.1, de 23/11 (publicada
-          nas 4), enquanto não houver re-dispatch. Nenhum link de build inexistente é publicado
-          aqui.
+          Os downloads apontam para as releases oficiais no GitHub. A 0.9.0 saiu em 25/12 nas quatro
+          plataformas — linux-x86_64 e macOS x86_64 de manhã (09:15–09:16Z) e macOS arm64 e Windows
+          x86_64 à tarde (14:54–14:57Z), após os consertos de CI —, publicada como pré-release: o
+          release.yml marca prerelease para refs fora da main, então o selo Latest do GitHub ficou
+          na 0.8.1 até o corte final. Esse corte veio da main depois do PR #1271 (30/12), que
+          removeu o print DBG1276 que barrou o golden gate: o re-dispatch de 30/12 (run 52857073053)
+          publicou em 31/12 às 00:32–00:33Z kof-0.9.0-linux-x86_64, kof-0.9.0-macos-x86_64 e
+          kof-0.9.0-windows-x86_64 como releases estáveis, e o selo Latest passou à 0.9.0; o pacote
+          macos-arm64 segue na fila do runner (o artefato datado de 25/12 segue disponível para
+          ela). Nenhum link de build inexistente é publicado aqui.
         </p>
         <CodeBlock
           className="mt-6"

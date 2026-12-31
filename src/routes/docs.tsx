@@ -89,8 +89,10 @@ $ kof version`}
               Diagnostics reais do frontend; hover, completion, references/rename e documentSymbol
               já.
             </Card>
-            <Card title="Debugger (kof debug)" status="in-development">
-              DAP entregue — faltam a paridade entre os alvos e a extensão VS Code (ticket #1157).
+            <Card title="Debugger (kof debug)" status="available">
+              DAP no JVM (JDWP) e no Native (gdb/MI sobre o DWARF Kof), extensão VS Code via{" "}
+              <span className="font-mono">kof editor install vscode</span>; no JS, recusa honesta. O
+              ticket #1157 fechou 30/12 com prova.
             </Card>
             <Card title="Formatador (kof fmt)" status="available">
               Parser real (KofFormatter), idempotente. <span className="font-mono">kof fmt -w</span>{" "}
