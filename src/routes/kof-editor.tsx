@@ -43,7 +43,7 @@ function KofEditorPage() {
         index="01"
         eyebrow="Kof Editor"
         title="Uma linguagem. Um editor. Vários mundos."
-        lead="O Kof Editor é um editor de texto escrito inteiramente em Kof — uma prova de conceito de que a linguagem pode construir ferramentas reais. O lexer do editor é o lexer de Kof."
+        lead="O Kof Editor é um editor de texto escrito inteiramente em Kof, uma prova de conceito de que a linguagem pode construir ferramentas reais. O lexer do editor é o lexer de Kof."
       >
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
@@ -54,18 +54,18 @@ function KofEditorPage() {
               loading="lazy"
             />
             <p className="mt-3 font-mono text-[11px] text-muted-foreground">
-              Kof Editor — abas, explorer, gutter, highlight, minimap, temas claro/escuro
+              Kof Editor: abas, explorer, gutter, highlight, minimap, temas claro/escuro
             </p>
           </div>
           <div className="flex flex-col gap-4">
             <Card title="Escrito em Kof">
-              Todo o editor — lexer, highlight, árvore de arquivos, abas, terminal, git, temas,
-              paleta de comandos — é código Kof servido por{" "}
+              Todo o editor (lexer, highlight, árvore de arquivos, abas, terminal, git, temas,
+              paleta de comandos) é código Kof servido por{" "}
               <span className="font-mono">kof serve</span> e exibido em janela nativa (WebKitGTK).
             </Card>
             <Card title="Sem extensões">
-              Reconhecimento de linguagem, erros, terminal e git são nativos — as mesmas APIs do
-              runtime Kof (<span className="font-mono">process.run</span>).
+              Reconhecimento de linguagem, erros, terminal e git são nativos, usando as mesmas APIs
+              do runtime Kof (<span className="font-mono">process.run</span>).
             </Card>
             <Card title="JVM + KofJS">
               Núcleo revalidado no Kof 0.2.3-beta com saída idêntica na JVM e no KofJS (GraalJS).
@@ -202,7 +202,7 @@ $ kof-editor caminho.kf         # abre com um arquivo
 $ kof-editor --stop             # para servidor e janela`}
         />
         <p className="mt-4 text-sm text-muted-foreground">
-          Requisitos: Kof instalado (<span className="font-mono">kof install</span>) — o OpenJDK 25
+          Requisitos: Kof instalado (<span className="font-mono">kof install</span>); o OpenJDK 25
           vem embutido na distribuição, sem instalar Java separadamente.
         </p>
       </Section>
@@ -220,7 +220,7 @@ $ kof-editor --stop             # para servidor e janela`}
               Acesse pelo browser, sem instalar nada. Gere YAML, copie, importe no editor.
             </Card>
             <Card title="Paletas prontas">
-              Dracula, Nord, GitHub, Solarized, Monokai, Light — comece de uma base e customize.
+              Dracula, Nord, GitHub, Solarized, Monokai, Light: comece de uma base e customize.
             </Card>
             <Card title="~91 chaves em 3 blocos">
               Interface (<span className="font-mono">if.*</span>), editor (

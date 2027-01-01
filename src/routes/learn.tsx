@@ -10,7 +10,7 @@ export const Route = createFileRoute("/learn")({
       {
         name: "description",
         content:
-          "Curso completo e gratuito de Kof aqui no site: fundamentos, algoritmos, estruturas de dados, banco, web, segurança, testes, arquitetura e DevOps — com busca e tópicos expansíveis. Trilha learn/ e corpus training/ em /docs.",
+          "Curso completo e gratuito de Kof aqui no site: fundamentos, algoritmos, estruturas de dados, banco, web, segurança, testes, arquitetura e DevOps, com busca e tópicos expansíveis. Trilha learn/ e corpus training/ em /docs.",
       },
       { property: "og:title", content: "Aprender — Kof" },
       {
@@ -31,7 +31,7 @@ function LearnPage() {
       <Section
         index="00"
         eyebrow="Curso"
-        title="Aprenda Kof do zero ao avançado — de graça."
+        title="Aprenda Kof do zero ao avançado, de graça."
         lead="O curso completo mora aqui: 16 módulos e projetos, do primeiro println à arquitetura, DevOps e cibersegurança. Busque por palavras-chave, expande e contrai os tópicos, tudo renderizado direto do repositório."
       >
         <div className="flex flex-wrap gap-4">
@@ -58,7 +58,7 @@ function LearnPage() {
         index="01"
         eyebrow="Curso completo de Kof"
         title="O curso inteiro, pesquisável."
-        lead="Fundamentos, algoritmos, estruturas de dados, banco, segurança, redes, HTTP, frontend, boas práticas, cibersegurança, ciência de dados, testes, debugger, microsserviços, arquitetura e DevOps — com exercícios e projetos. Gerado no build a partir do repositório do curso e revalidado ao vivo."
+        lead="Fundamentos, algoritmos, estruturas de dados, banco, segurança, redes, HTTP, frontend, boas práticas, cibersegurança, ciência de dados, testes, debugger, microsserviços, arquitetura e DevOps, com exercícios e projetos. Gerado no build a partir do repositório do curso e revalidado ao vivo."
       />
 
       <Section
@@ -88,7 +88,7 @@ $ kof check hello.kf`}
       <Section index="03" eyebrow="Passo a passo" title="Funções, tipos e dados">
         <div className="grid gap-6">
           <div>
-            <p className="mono-label mb-3">01 — funções tipadas</p>
+            <p className="mono-label mb-3">01 · funções tipadas</p>
             <CodeBlock
               filename="add.kf"
               code={`add(Int a, Int b): Int {
@@ -101,7 +101,7 @@ main() {
             />
           </div>
           <div>
-            <p className="mono-label mb-3">02 — dados sem cerimônia</p>
+            <p className="mono-label mb-3">02 · dados sem cerimônia</p>
             <CodeBlock
               filename="user.kf"
               code={`record User(String name, String email)
@@ -113,7 +113,7 @@ main() {
             />
           </div>
           <div>
-            <p className="mono-label mb-3">03 — coleções</p>
+            <p className="mono-label mb-3">03 · coleções</p>
             <CodeBlock
               filename="collections.kf"
               code={`main() {
@@ -135,11 +135,10 @@ main() {
         lead="docs/ diz como Kof é, learn/ ensina como usar, training/ alimenta quem gera código. A referência (learn/ + training/) está no navegador de /docs; o curso completo mora nesta página."
       >
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card title="learn/ — humanos (00 → 42)">
+          <Card title="learn/: humanos (00 → 42)">
             <p>
               00 Introdução → 42 Games, passando por low-level (40) e Android (41), além de standard
-              library e native/. Capítulos numerados, cada um um guia prático — pesquisável em
-              /docs.
+              library e native/. Capítulos numerados, cada um um guia prático, pesquisável em /docs.
             </p>
             <Ascii className="mt-4">{`learn/
  00-introduction.md
@@ -168,10 +167,10 @@ main() {
               </a>
             </div>
           </Card>
-          <Card title="training/ — LLMs e ferramentas">
+          <Card title="training/: LLMs e ferramentas">
             <p>
               Corpus otimizado: language/, idioms/ (ui/web/stdlib), patterns/, anti-patterns/
-              (fake-idioms com PARSE085), examples/, reference/, migration/, tooling/ — pesquisável
+              (fake-idioms com PARSE085), examples/, reference/, migration/, tooling/, pesquisável
               em /docs.
             </p>
             <Ascii className="mt-4">{`training/

@@ -63,27 +63,26 @@ Native Backend
   ↓
 Executable`}</Ascii>
             <p className="mt-4">
-              ELF x86-64 — runtime asm próprio, sem libc no caminho base; FFI/process/dtoa ligam
+              ELF x86-64 com runtime asm próprio, sem libc no caminho base; FFI/process/dtoa ligam
               libc sob demanda (por uso). GC com free-list{" "}
-              <span className="font-mono">kof_free_head</span> +{" "}
-              <span className="font-mono">kof_gc_collect</span> mark-sweep real + auto-collect +
-              runtime podado por alcançabilidade ({" "}
-              <span className="font-mono">kof build --print-sizes</span>). FFI{" "}
+              <span className="font-mono">kof_free_head</span> + mark-sweep{" "}
+              <span className="font-mono">kof_gc_collect</span>, auto-collect e runtime podado por
+              alcançabilidade (<span className="font-mono">kof build --print-sizes</span>). FFI{" "}
               <span className="font-mono">extern</span> com callbacks nativos via trampoline gerado{" "}
-              <span className="font-mono">kof_cb_tramp_&lt;desc&gt;</span> (M1 completa, 11/10 — só
-              callback com retorno <span className="font-mono">String</span> segue{" "}
-              <span className="font-mono">FFI001</span>). Entity-history do ORM
+              <span className="font-mono">kof_cb_tramp_&lt;desc&gt;</span>; só callback com retorno{" "}
+              <span className="font-mono">String</span> segue{" "}
+              <span className="font-mono">FFI001</span>. Entity-history do ORM
               (createHistory/save/delete_recorded + consulta) também roda aqui em asm puro desde a
-              0.6.4 (13/10).
+              0.6.4.
             </p>
           </Card>
 
-          <Card title="Script — KofScript" status="available">
+          <Card title="Script: KofScript" status="available">
             <p>
-              <span className="font-mono">KofScript (.ks, REPL)</span> — target de execução direta:{" "}
+              <span className="font-mono">KofScript (.ks, REPL)</span>: target de execução direta,
               Kof puro no <span className="font-mono">MESMO frontend</span>, executado pelo{" "}
               <span className="font-mono">KofInterpreter</span> (IR) sem emitir bytecode nem fork de
-              JVM. Não é JavaScript — <span className="font-mono">let/const/async/fn</span> não
+              JVM. Não é JavaScript: <span className="font-mono">let/const/async/fn</span> não
               existem (dão <span className="font-mono">PARSE085</span>).
             </p>
             <Ascii className="mt-4">{`Kof (.ks)
@@ -95,34 +94,33 @@ Executable`}</Ascii>
  Execução direta`}</Ascii>
           </Card>
 
-          <Card title="Web — KofJS" status="available">
+          <Card title="Web: KofJS" status="available">
             <Ascii className="mb-4">{`Kof
   ↓
  KofJS
   ↓
  ES Modules (ECMAScript 2022+)`}</Ascii>
             O mesmo frontend e a mesma Kof IR geram ES Modules executados na engine JS embarcada
-            (GraalJS — sem Node.js nem runtime externo). Classes, herança, List, JSON, exceções,
-            kof.io, kof.time, kof.http com fetch async real (spawn + await), servidor web embutido
-            (HttpServer via GraalJS + KofJsWebQueue — WEB001 básico fechado 03/09), Long como BigInt
-            e concorrência real via async/await/Promise (CONC003) já funcionam. No servidor web: as
-            rotas, o `listen` e os helpers de contexto (param/query/header/body/method/path —
-            WEB001-T1, 13/09) e o SSE handler-scoped (16/09) estão FECHADOS; a 0.9.0 (25/12) trouxe
-            o TLS do servidor (`app.listenSecure(port)` self-signed e `(port, certPem, keyPem)`).
-            Residual real: `app.ws` (WebSocket — WEB004) e SNI/mTLS (WEB002). A plataforma web no
-            browser é a próxima fase.
+            (GraalJS, sem Node.js nem runtime externo). Classes, herança, List, JSON, exceções,
+            kof.io, kof.time, kof.http com fetch async real (spawn + await), Long como BigInt e
+            concorrência real via async/await/Promise (CONC003) já funcionam. No servidor web, o{" "}
+            <span className="font-mono">KofJsWebServer</span> raw-socket serve HTTP, SSE, WebSocket
+            e TLS numa porta: rotas, listen, helpers de contexto (WEB001-T1) e SSE handler-scoped
+            estão fechados, TLS desde a 0.9.0 e <span className="font-mono">app.ws</span>{" "}
+            (WebSocket) desde a RC-1 (#1158). Residuais: SNI/mTLS (WEB002) e os limites declarados
+            do SSE single-thread (WEB003). A plataforma web no browser é a próxima fase.
           </Card>
 
-          <Card title="Native — riscv64 / aarch64" status="available">
+          <Card title="Native: riscv64 / aarch64" status="available">
             <p>
               <span className="font-mono">native.risc</span> (riscv64) e{" "}
-              <span className="font-mono">native.arm</span> (aarch64) — codegen real em asm puro +
-              stdlib sob qemu (JSON, HTTP, spawn/await, String, io, db (SQLite real no cross desde
-              15/09)/orm, GC/dtoa/canais; MySQL/MariaDB wire só no x86-64 — cross recusa DB001 com
-              honestidade, assim como schemes sem wire). kof.media é JVM-only (MEDIA001/003). Três
-              defeitos de reclaim do GC cross corrigidos 11/10 (§602); callbacks FFI cross via
-              trampoline (mesma fonte roda JVM, riscv64 e aarch64 byte-for-byte); MCU/riscv32
-              planeado.
+              <span className="font-mono">native.arm</span> (aarch64): codegen real em asm puro +
+              stdlib sob qemu (JSON, HTTP, spawn/await, String, io, db com SQLite real no cross
+              desde 15/09, orm, GC/dtoa/canais). MySQL/MariaDB wire só no x86-64: o cross recusa
+              DB001 com honestidade, assim como schemes sem wire. kof.media é JVM-only
+              (MEDIA001/003). Três defeitos de reclaim do GC cross corrigidos em 11/10 (§602);
+              callbacks FFI cross via trampoline (mesma fonte roda JVM, riscv64 e aarch64
+              byte-for-byte). MCU/riscv32 segue fora da superfície 1.0 (#1162).
             </p>
             <Ascii className="mt-4">{`Kof IR
   ↓
@@ -133,29 +131,27 @@ Executable`}</Ascii>
   qemu`}</Ascii>
           </Card>
 
-          <Card title="Native — macOS (native.mac)" status="in-development">
+          <Card title="Native: macOS (native.mac)" status="in-development">
             <p>
               Um terceiro shell nativo: <span className="font-mono">native.mac</span> (MACOS_X64)
-              entrou na matriz na lab em 03/12 e <strong>saiu na release 0.9.0 (25/12)</strong> — o{" "}
-              <span className="font-mono">kof-cli-0.9.0.jar</span> do macOS x86_64 carrega o target;
-              o que o fecho do #1135 declarou como fronteira é a EXECUÇÃO de um programa compilado
-              para native.mac em hardware Apple — ela segue <strong>Em desenvolvimento</strong>. O
-              target compartilha o mesmo emissor x86-64 e costura{" "}
-              <span className="font-mono">kof_plat_*</span> com o perfil Mach-O + libSystem
-              implícito no target, e o ratchet da costura em zero. A linkagem Mach-O real acontece
-              no próprio host Linux via toolchain zig (artefato MH_MAGIC_64 contra a libSystem); sem
+              entrou na matriz na lab em 03/12 e saiu na release 0.9.0 (25/12); o{" "}
+              <span className="font-mono">kof-cli-1.0.0-RC-1.jar</span> do macOS x86_64 carrega o
+              target. A execução de um programa compilado para native.mac em hardware Apple segue{" "}
+              <strong>Em desenvolvimento</strong> (M-7). O target compartilha o mesmo emissor x86-64
+              e costura <span className="font-mono">kof_plat_*</span> com o perfil Mach-O +
+              libSystem implícito, com o ratchet da costura em zero. A linkagem Mach-O real acontece
+              no host Linux via toolchain zig (artefato MH_MAGIC_64 contra a libSystem); sem
               toolchain a recusa é a honesta NATIVE004. <span className="font-mono">kof run</span>{" "}
-              fora de um host Apple recusa pelo nome — executar pede um runner macos-14 real. A face
-              arm64 já saiu do papel no lab: o texto real do native.arm é traduzido e montado como
-              Mach-O arm64 pela toolchain zig — restando linkar e rodar, que pedem a costura arm64
-              primeiro. No perfil macOS: FFI/extern recusam com NATIVE006 e DB/ORM com DB001;
-              concorrência, pow e sockets funcionam pela libSystem.
+              fora de um host Apple recusa pelo nome. A face arm64 já é traduzida e montada como
+              Mach-O arm64 pela toolchain zig; linkar e rodar pedem a costura arm64 primeiro. No
+              perfil macOS: FFI/extern recusam com NATIVE006 e DB/ORM com DB001; concorrência, pow e
+              sockets funcionam pela libSystem.
             </p>
           </Card>
 
-          <Card title="KofC — C subset" status="available">
+          <Card title="KofC: C subset" status="available">
             <p>
-              <span className="font-mono">kof c</span> — subset de C (
+              <span className="font-mono">kof c</span>: subset de C (
               <span className="font-mono">int</span> globals,{" "}
               <span className="font-mono">void</span> funcs,{" "}
               <span className="font-mono">if/while/*(int*)/&amp;</span>) → ELF
@@ -176,8 +172,8 @@ Native`}</Ascii>
               gera projeto com host em Kof; <span className="font-mono">--apk</span> standalone
               (aapt2/d8/zipalign/apksigner direto da CLI) + release signing com{" "}
               <span className="font-mono">--keystore</span>.{" "}
-              <span className="font-mono">spawn</span> usa platform threads (ART sem virtual threads
-              — AND001 fechado); a UI roda no WebView KofJS. Gaps{" "}
+              <span className="font-mono">spawn</span> usa platform threads (ART sem virtual
+              threads; AND001 fechado); a UI roda no WebView KofJS. Gaps{" "}
               <span className="font-mono">AND00x</span> nomeados em compile-time.
             </p>
             <Ascii className="mt-4">{`Kof IR

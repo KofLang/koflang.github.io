@@ -135,11 +135,11 @@ main() {
         index="04"
         eyebrow="Estado da linguagem"
         title="O que já existe no frontend da linguagem"
-        lead="Recursos abaixo fazem parte da base do compilador (linha 0.6). A separação linguagem ≠ compilador ≠ target está documentada em docs/language-reference/ (gramática, sistema de tipos, semântica) e docs/compiler-architecture.md (implementação)."
+        lead="Recursos abaixo fazem parte da base do compilador e valem do frontend único para todos os targets. A separação linguagem ≠ compilador ≠ target está documentada em docs/language-reference/ (gramática, sistema de tipos, semântica) e docs/compiler-architecture.md (implementação)."
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            "classes com constructor (new opcional; sem getter/setter — campo direto)",
+            "classes com constructor (new opcional; sem getter/setter, campo direto)",
             "records (SEM038 imutável, 0.3.5+; class X(...) também é record)",
             "inheritance + dispatch virtual",
             "interfaces (SEM043 exaustividade)",
@@ -158,19 +158,20 @@ main() {
             "sobrecarga top-level (SG-011B) e de método nos 4 backends",
             "print heterogêneo em if/switch-expressão (0.4.1)",
             "assignments compostos bitwise/shift (|= &= <<= >>= >>>=)",
-            "null safety ampliada — Map.get→V?, valor default em primitivo nullable",
+            "null safety ampliada (Map.get→V?, valor default em primitivo nullable)",
             "arrays multidim new T[a][b] (MULTIANEWARRAY)",
             "functions sem fun/fn/func (PARSE085 reservadas)",
             "private/protected checados (SEM046)",
             "sealed + switch exaustivo sobre subtipos diretos (SEM080/SEM081, 0.6.0)",
-            "for-in sobre String — `for (var c in s)`, variável Char nos 4 alvos (0.6.4)",
+            "for-in sobre String (`for (var c in s)`, variável Char nos 4 alvos, 0.6.4)",
             "`case Tipo ->` nu como type test em switch sobre sealed (0.6.4)",
             "variância out/in em declaração + projeção use-site (SEM082, 0.6.0)",
             "FFI extern com callbacks (trampoline no Native, 0.6.0)",
             "language specification (docs/language-reference/)",
-            "conformance suite (embrião E2E, previsto)",
+            "elvis `a ?: b` (#1108, RC-1)",
+            "conformance suite formal (gate check_conformance_1_0.sh; cobertura em desenvolvimento)",
           ].map((f) => {
-            const isAvailable = !f.includes("previsto");
+            const isAvailable = !f.includes("em desenvolvimento");
             const status: "available" | "in-development" = isAvailable
               ? "available"
               : "in-development";
@@ -186,8 +187,8 @@ main() {
           })}
         </div>
         <p className="mt-6 max-w-2xl font-mono text-xs text-muted-foreground">
-          `fn`/`fun`/`func` são palavras reservadas (SG-001, 06/09) — em qualquer posição dão
-          PARSE085. `let`/`const`/`async` não existem — KofScript é Kof puro (PARSE085). Arrays
+          `fn`/`fun`/`func` são palavras reservadas (SG-001, 06/09): em qualquer posição dão
+          PARSE085. `let`/`const`/`async` não existem; KofScript é Kof puro (PARSE085). Arrays
           literais `[1,2,3]` e `Option&lt;T&gt;` não existem.
         </p>
       </Section>
@@ -208,7 +209,7 @@ main() {
         index="06"
         eyebrow="Changelog"
         title="Cada versão, colapsável."
-        lead="O histórico completo da linguagem, uma versão por bloco — da 0.0.3 (21/08) à 0.9.0. Cada bloco resume os registros documentados da seção correspondente no changelog oficial; o detalhe item a item vive no repositório."
+        lead="O histórico completo da linguagem, uma versão por bloco, da 0.0.3 (21/08) à 1.0.0-RC-1. Cada bloco resume os registros documentados da seção correspondente no changelog oficial; o detalhe item a item vive no repositório."
       >
         <div className="space-y-2">
           {KOF_CHANGELOG.map((release) => (
@@ -250,7 +251,7 @@ main() {
           >
             CHANGELOG.pt_BR.md
           </a>{" "}
-          no repositório oficial — as alfas 0.0.1–0.0.2 precedem o registro seção a seção.
+          no repositório oficial; as alfas 0.0.1–0.0.2 precedem o registro seção a seção.
         </p>
       </Section>
     </main>

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/docs")({
       {
         name: "description",
         content:
-          "Documentação de uso da Kof: trilha learn/, corpus training/, ferramentas da CLI e treinamento para LLMs — com busca no texto inteiro e tópicos expansíveis.",
+          "Documentação de uso da Kof: trilha learn/, corpus training/, ferramentas da CLI e treinamento para LLMs, com busca no texto inteiro e tópicos expansíveis.",
       },
       { property: "og:title", content: "Documentação — Kof" },
       {
@@ -34,7 +34,7 @@ function DocsPage() {
         index="01"
         eyebrow="Documentation"
         title="A documentação é parte da linguagem."
-        lead="learn/ e training/ — o conteúdo de referência e treinamento dos repositórios, direto aqui, com busca por palavras-chave e tópicos que expandem. O curso completo fica em /learn. O snapshot é gerado no build e revalidado ao vivo contra o GitHub."
+        lead="learn/ e training/: o conteúdo de referência e treinamento dos repositórios, direto aqui, com busca por palavras-chave e tópicos que expandem. O curso completo fica em /learn. O snapshot é gerado no build e revalidado ao vivo contra o GitHub."
       />
 
       <Section
@@ -98,8 +98,8 @@ $ kof version`}
               reescreve no lugar.
             </Card>
             <Card title="Gerenciador de pacotes" status="available">
-              MVP com <span className="font-mono">kof deps</span> — registry além do MVP em
-              construção.
+              MVP com <span className="font-mono">kof deps</span>; o registry além do MVP está em
+              construção (#1162).
             </Card>
           </div>
         </div>
@@ -153,7 +153,7 @@ $ kof version`}
         index="03"
         eyebrow="Treinamento para LLMs"
         title="Ensine as suas ferramentas a falar Kof."
-        lead="Kof não quer depender de modelos adivinhando como a linguagem funciona. O repositório mantém material estruturado para que ferramentas automatizadas aprendam sintaxe, semântica e padrões corretamente — o corpus training/ também está pesquisável no navegador acima."
+        lead="Kof não quer depender de modelos adivinhando como a linguagem funciona. O repositório mantém material estruturado para que ferramentas automatizadas aprendam sintaxe, semântica e padrões corretamente; o corpus training/ também está pesquisável no navegador acima."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <Ascii label="/training">{`training/

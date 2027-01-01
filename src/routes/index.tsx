@@ -94,7 +94,7 @@ const targets: {
   {
     name: "JVM",
     status: "available",
-    desc: "Integração com o ecossistema Java e execução na JVM (bytecode V21 via ASM). O backend gera bytecode diretamente — Java é plataforma, não linguagem intermediária. Android é variante deste backend (--target android + --apk).",
+    desc: "Ecossistema Java e execução na JVM (bytecode V21 via ASM), gerado diretamente pelo backend. Android é variante deste backend (--target android + --apk).",
     pipeline: `Kof
   ↓
  Kof IR
@@ -106,7 +106,7 @@ const targets: {
   {
     name: "Native (x86_64)",
     status: "available",
-    desc: "Binários ELF sem exigir que o programador gerencie memória manualmente. GC free-list + mark-sweep real (kof_gc_collect) com auto-collect ligado; runtime podado por alcançabilidade — hello em 32.5KB; FFI com callbacks nativos por trampoline gerado.",
+    desc: "Binários ELF com GC próprio (free-list + mark-sweep, auto-collect ligado); hello em 32,5 KB. FFI com callbacks por trampoline; HTTP/1.1 com keep-alive, pipelining, SSE (WEB003) e WebSocket (WEB004) desde a RC-1.",
     pipeline: `Kof
   ↓
  Kof IR
@@ -118,7 +118,7 @@ const targets: {
   {
     name: "Native (RISC-V/ARM64)",
     status: "available",
-    desc: "Targets nativos riscv64 (native.risc) e aarch64 (native.arm) — codegen real em asm puro + qemu. Stdlib JSON, HTTP, spawn/await, String, io, db/orm (SQLite), GC/dtoa/canais (19/19 qemu); três defeitos de reclaim do GC cross corrigidos 11/10 (§602); callbacks FFI cross via trampoline (M1 completa). kof.media é JVM-only (MEDIA001/003 nomeados no cross).",
+    desc: "Targets nativos riscv64 (native.risc) e aarch64 (native.arm) com codegen em asm puro + qemu: JSON, spawn/await, String, io, db/orm (SQLite), canais e callbacks FFI via trampoline. kof.media é JVM-only (MEDIA001/003) e o servidor web recusa NAT007.",
     pipeline: `Kof
   ↓
  Kof IR
@@ -130,7 +130,7 @@ const targets: {
   {
     name: "KofScript",
     status: "available",
-    desc: "Target de execução direta: Kof puro no MESMO frontend, executado pelo interpretador da IR (KofInterpreter) sem compilar e sem fork de JVM. Não é JavaScript — let/const/async/fn não existem.",
+    desc: "Target de execução direta: Kof puro no mesmo frontend, executado pelo interpretador da IR (KofInterpreter) sem compilar e sem fork de JVM. Não é JavaScript: let/const/async/fn não existem.",
     pipeline: `Kof (.ks)
   ↓
  Kof IR (MESMO frontend)
@@ -138,9 +138,9 @@ const targets: {
  KofInterpreter (sem bytecode)`,
   },
   {
-    name: "Web — KofJS",
+    name: "Web (KofJS)",
     status: "available",
-    desc: "O mesmo frontend e a mesma Kof IR geram ES Modules (ECMAScript 2022+) executados na engine JS embarcada (GraalJS). Concorrência real via async/await (CONC003), kof.http com fetch async real (spawn + await), servidor web embutido (HttpServer GraalJS + KofJsWebQueue), Long como BigInt.",
+    desc: "O mesmo frontend e a mesma Kof IR geram ES Modules (ECMAScript 2022+) executados na engine JS embarcada (GraalJS). Concorrência real via async/await (CONC003), servidor web próprio (KofJsWebServer raw-socket com HTTP, SSE, WebSocket e TLS na mesma porta; app.ws desde a RC-1, #1158), Long como BigInt.",
     pipeline: `Kof
   ↓
  KofJS
@@ -150,7 +150,7 @@ const targets: {
   {
     name: "Android",
     status: "available",
-    desc: "Variante do backend JVM: kof build --target android gera projeto com host em Kof; --apk standalone (aapt2/d8/zipalign/apksigner direto da CLI) + release signing. spawn usa platform threads (ART sem virtual threads — AND001 fechado); a UI roda no WebView KofJS.",
+    desc: "Variante do backend JVM: kof build --target android gera projeto com host em Kof; --apk standalone (aapt2/d8/zipalign/apksigner direto da CLI) mais release signing. spawn usa platform threads (AND001 fechado); a UI roda no WebView KofJS.",
     pipeline: `Kof
   ↓
  Kof IR
@@ -282,7 +282,7 @@ function HomePage() {
         <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p className="mono-label flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-signal">v0.9.0</span>
+              <span className="text-signal">v1.0.0-RC-1</span>
               <span aria-hidden="true">·</span>
               <span>em desenvolvimento ativo</span>
               <span aria-hidden="true">·</span>
@@ -377,7 +377,7 @@ A linguagem não muda quando o target muda.`}</Ascii>
         index="02"
         eyebrow="Posicionamento"
         title="Kof não é um transpiler."
-        lead="Não existe uma etapa em que Kof vira Java e depois pede ajuda ao javac. O compilador possui frontend, sistema de tipos, IR e backends próprios — e gera bytecode e código nativo diretamente."
+        lead="Não existe uma etapa em que Kof vira Java e depois pede ajuda ao javac. O compilador possui frontend, sistema de tipos, IR e backends próprios, e gera bytecode e código nativo diretamente."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <Ascii label="o que Kof não é">{`Kof → Java → javac → JVM`}</Ascii>
@@ -511,7 +511,7 @@ software`}</Ascii>
         index="06"
         eyebrow="LLMs"
         title="Feita para humanos. Naturalmente amigável às máquinas."
-        lead="Kof não é uma “AI language”. A filosofia continua humana primeiro. Mas sintaxe pequena, semântica explícita, baixo boilerplate, APIs padronizadas e documentação estruturada têm uma consequência importante: a linguagem também fica muito mais fácil de compreender por ferramentas automatizadas e modelos de linguagem."
+        lead="Kof não é uma “AI language”. A filosofia continua humana primeiro. Mas sintaxe pequena, semântica explícita, baixo boilerplate, APIs padronizadas e documentação estruturada também tornam a linguagem fácil de compreender por ferramentas automatizadas e modelos de linguagem."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <Ascii label="/training no repositório">{`training/
@@ -523,8 +523,8 @@ software`}</Ascii>
 └── examples/`}</Ascii>
           <div className="flex flex-col gap-4">
             <Card title="Corpus oficial para ferramentas">
-              Padrões idiomáticos documentados, anti-patterns documentados e exemplos executáveis —
-              para que ferramentas não “adivinhem” como a linguagem funciona.
+              Padrões idiomáticos, anti-patterns e exemplos executáveis documentados, para que
+              ferramentas não “adivinhem” como a linguagem funciona.
             </Card>
             <Card title="Menos tokens para expressar a mesma intenção.">
               Sem prometer benchmarks de tokens ou superioridade de LLM sem dados reais. A mensagem
@@ -571,7 +571,7 @@ software`}</Ascii>
         index="08"
         eyebrow="Memória"
         title="Você escreve código. O runtime cuida da memória."
-        lead="O código Kof não muda porque o target mudou. Nada de malloc, free, ponteiros ou lifetimes manuais. A JVM usa o GC da JVM; Native tem gerenciamento próprio (free-list + mark-sweep + auto-collect). A abstração de memória pertence à plataforma, não ao usuário."
+        lead="O código Kof não muda porque o target mudou. Nada de malloc, free, ponteiros ou lifetimes manuais: a JVM usa o GC da JVM e o Native tem GC próprio (free-list + mark-sweep + auto-collect). A memória pertence à plataforma."
       >
         <CodeBlock
           filename="memoria.kf"
@@ -591,7 +591,7 @@ main() {
         index="09"
         eyebrow="Zero cerimônia"
         title="E se construir software não exigisse um ecossistema inteiro de cerimônia?"
-        lead="HTTP, JSON, banco, concorrência, async, mensageria, rede, testes, serialização, coleções, filesystem, tempo e segurança devem caminhar para dentro da biblioteca padrão e do runtime da Kof. Com etiquetas honestas do que já existe."
+        lead="HTTP, JSON, banco, concorrência, mensageria, rede, testes, serialização, coleções, filesystem, tempo e segurança moram na biblioteca padrão e no runtime, com etiqueta honesta do que já existe."
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {stdlibChips.map((chip) => (
@@ -605,9 +605,9 @@ main() {
           ))}
         </div>
         <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          Disponível indica capacidade já utilizável — hoje a maior parte com paridade JVM, Native e
-          JS. Gaps por target são diagnosticados em compile-time com códigos como CONC001 — nunca
-          silenciosamente.
+          Disponível indica capacidade já utilizável, hoje com paridade JVM, Native e JS na maior
+          parte. Gaps por target são diagnosticados em compile-time com códigos como MEDIA001 ou
+          DB001, nunca em silêncio.
         </p>
         <Link
           to="/standard-library"
@@ -633,23 +633,23 @@ main() {
         <div className="mx-auto grid max-w-6xl gap-4 px-5 py-16 sm:px-8 lg:grid-cols-2">
           <Card title="Porque cerimônia cansa.">
             Ninguém brinca antes do primeiro DTO. Quando vinte linhas de ritual existem só para
-            agradar um framework, escrever código deixa de ser leve. Menos código, mesma capacidade
-            — é assim que a diversão volta.
+            agradar um framework, escrever código deixa de ser leve. Menos código, mesma capacidade:
+            é assim que a diversão volta.
           </Card>
           <Card title="Porque intenção flui.">
-            Você diz o que quer — <span className="font-mono">spawn tarefa()</span>,{" "}
+            Você diz o que quer: <span className="font-mono">spawn tarefa()</span>,{" "}
             <span className="font-mono">web.app()</span>,{" "}
-            <span className="font-mono">Window("Contador")</span> — e a plataforma decide o como,
-            por target e por convenção. Menos tradução, mais criação.
+            <span className="font-mono">Window("Contador")</span>, e a plataforma decide o como, por
+            target e por convenção. Menos tradução, mais criação.
           </Card>
           <Card title="Porque confiança liberta.">
-            Erro claro em compile-time e gaps nomeados (CONC001, SEM031) — nunca surpresa silenciosa
+            Erro claro em compile-time e gaps nomeados (MEDIA001, DB001), nunca surpresa silenciosa
             em produção. Quem confia na rede embaixo experimenta mais, arrisca mais alto e se
             diverte mais.
           </Card>
           <Card title="Porque mágica boa não esconde poder.">
             O mesmo código rodando na JVM, num binário nativo ou no browser é o tipo de mágica que a
-            gente gosta: abstração boa reduz complexidade real — não disfarça ela.
+            gente gosta: abstração boa reduz complexidade real, não esconde.
           </Card>
         </div>
       </section>
@@ -659,7 +659,7 @@ main() {
         index="10"
         eyebrow="Web"
         title="Construa uma aplicação web sem construir antes um ecossistema de frameworks."
-        lead="kof.web já existe na JVM: rotas, middleware, JSON tipado e servidor HTTP embutido no runtime — sem Spring, sem servlet container, sem annotations. Desde a 0.7.3 o middleware app.use funciona de novo (o #1080 foi corrigido) e o gRPC unary roda em Kof puro provado contra o grpcio real."
+        lead="kof.web existe na JVM: rotas, middleware, JSON tipado, WebSocket/SSE, TLS de produção e servidor HTTP embutido no runtime, sem Spring, sem servlet container, sem annotations. Na RC-1 o servidor nativo x86-64 ganhou SSE (WEB003) e WebSocket (WEB004), e o KofJS fechou app.ws (#1158)."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeBlock
@@ -704,10 +704,10 @@ main() {
 $ kof serve app.kf --port 8080`}
             />
             <p className="text-sm text-muted-foreground">
-              O objetivo de longo prazo — frontend, backend, banco, autenticação, mensageria e async
-              com pouquíssimos arquivos de negócio — segue em evolução. O que já existe: HTTP, JSON,
+              O objetivo de longo prazo (frontend, backend, banco, autenticação, mensageria e async
+              com pouquíssimos arquivos de negócio) segue em evolução. O que já existe: HTTP, JSON,
               banco, mensageria, segurança web (app.security + OAuth2 resource server), supervisão
-              OTP e o servidor embutido — agora também no KofJS via GraalJS HttpServer.
+              OTP e servidor embutido na JVM, no Native x86-64 e no KofJS.
             </p>
             <Link
               to="/web"
@@ -820,7 +820,7 @@ $ kof version`}
               reescreve no lugar.
             </Card>
             <Card title="Gerenciador de pacotes (MVP)" status="available">
-              <span className="font-mono">kof deps</span> — MVP com kofdeps, Maven Central,{" "}
+              <span className="font-mono">kof deps</span>: MVP com kofdeps, Maven Central e{" "}
               <span className="font-mono">--deps</span>.
             </Card>
           </div>
@@ -828,7 +828,7 @@ $ kof version`}
 
         <figure className="mt-8 overflow-hidden rounded-md border border-border bg-surface">
           <figcaption className="flex items-center justify-between gap-3 border-b border-border bg-surface-2/60 px-3 py-2">
-            <span className="mono-label">Kof-Editor — o editor oficial da linguagem</span>
+            <span className="mono-label">Kof-Editor: o editor oficial da linguagem</span>
             <span className="mono-label text-signal">kof.kf no dia a dia</span>
           </figcaption>
           <img
@@ -883,7 +883,7 @@ $ kof version`}
               Curso gratuito completo →
             </h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-              Do zero ao avançado: algoritmos, estruturas de dados, banco, segurança, web e mais —
+              Do zero ao avançado: algoritmos, estruturas de dados, banco, segurança, web e mais,
               tudo em Kof, de graça, pesquisável aqui no site.
             </p>
             <span className="mt-4 font-mono text-[11px] uppercase tracking-widest text-signal">
@@ -917,7 +917,7 @@ $ kof version`}
         index="16"
         eyebrow="Roadmap"
         title="Sem datas falsas. Apenas estado."
-        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos — alimentado pelo estado real do repositório. Versionamento MAJOR.MINOR.PATCH; a 0.1.0 saiu 25/08, a 0.2.0-beta 27/08, a 0.4.0-beta 14/09, a 0.5.0-beta mergeada em main (27/09) e a 0.6.0 é release oficial desde 11/10, e a linha de patch 0.6.1→0.6.2→0.6.3→0.6.4→0.6.5→0.6.6→0.6.7→0.6.8→0.6.9→0.6.10 rodou no auto-cascade por commit; a menor 0.7.0 veio na sequência, por ordem da mantenedora, a 0.7.1 chegou em 04/11, a 0.7.2 em 05/11, a 0.7.3 em 15/11, a 0.8.0 em 19/11, a 0.8.1 em 23/11 e a 0.9.0 em 25/12 — este MINOR zerou os 1.0-blocks na véspera do corte (0.9.0 publicada em 25/12 nas quatro plataformas como pré-release e, desde 31/12, com o corte final sem data kof-0.9.0-&lt;target&gt; publicado para linux-x86_64, macOS x86_64 e Windows x86_64 — o selo Latest do GitHub já na 0.9.0, e o pacote macos-arm64 na fila do runner — depois do fix do DBG1276 no PR #1271)."
+        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos, alimentado pelo estado real do repositório. A linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas (Latest em macos-x86_64) e zero 1.0-blocks; o exit gate segue aberto com 4 issues 1.0-outside e 5 known-bugs vivos, e a RC-2 está no lab desde 01/01."
       >
         <div className="grid items-start gap-4 lg:grid-cols-3">
           <Card title="Concluído" status="available">

@@ -61,16 +61,11 @@ function DownloadPage() {
           ))}
         </div>
         <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          Os downloads apontam para as releases oficiais no GitHub. A 0.9.0 saiu em 25/12 nas quatro
-          plataformas — linux-x86_64 e macOS x86_64 de manhã (09:15–09:16Z) e macOS arm64 e Windows
-          x86_64 à tarde (14:54–14:57Z), após os consertos de CI —, publicada como pré-release: o
-          release.yml marca prerelease para refs fora da main, então o selo Latest do GitHub ficou
-          na 0.8.1 até o corte final. Esse corte veio da main depois do PR #1271 (30/12), que
-          removeu o print DBG1276 que barrou o golden gate: o re-dispatch de 30/12 (run 52857073053)
-          publicou em 31/12 às 00:32–00:33Z kof-0.9.0-linux-x86_64, kof-0.9.0-macos-x86_64 e
-          kof-0.9.0-windows-x86_64 como releases estáveis, e o selo Latest passou à 0.9.0; o pacote
-          macos-arm64 segue na fila do runner (o artefato datado de 25/12 segue disponível para
-          ela). Nenhum link de build inexistente é publicado aqui.
+          Os downloads apontam para as releases oficiais no GitHub. A 1.0.0-RC-1 saiu em 31/12 nas
+          quatro plataformas (linux-x86_64, macos-arm64, macos-x86_64 e windows-x86_64) como release
+          não-pré-release, com o selo Latest em kof-1.0.0-RC-1-macos-x86_64. A 0.9.0 também está
+          completa nas quatro plataformas desde 31/12. Nenhum link de build inexistente é publicado
+          aqui.
         </p>
         <CodeBlock
           className="mt-6"
@@ -154,7 +149,7 @@ function DownloadPage() {
         index="03"
         eyebrow="kof info"
         title="Diagnostique a instalação"
-        lead="kof info existe para responder rapidamente qual versão, qual target e qual JVM estão em uso. O output abaixo é conceitual — o formato real é definido pela CLI instalada."
+        lead="kof info existe para responder rapidamente qual versão, qual target e qual JVM estão em uso. O output abaixo é ilustrativo; o formato real é definido pela CLI instalada."
       >
         <CodeBlock
           language="shell"
@@ -162,17 +157,17 @@ function DownloadPage() {
           showLineNumbers={false}
           code={`$ kof info
 
-Kof 0.9.0
-Release channel: beta
+Kof 1.0.0-RC-1
+Release channel: release-candidate
 Tooling API: 21
 OS: linux
 Arch: x86_64
 Target: linux-x86_64
 JVM: Eclipse Adoptium 25.x (embedded)
-Compiler: 0.9.0
-Runtime: 0.9.0
-Stdlib: 0.9.0
-Targets: jvm, native, native.risc, native.arm, js, android (+ script, kof c)
+Compiler: 1.0.0
+Runtime: 1.0.0
+Stdlib: 1.0.0
+Targets: jvm, native, js (alpha)
 LSP: available
 Editor support: available
 Install: ...`}
