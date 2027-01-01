@@ -38,12 +38,12 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "strings (kof.strings)",
     status: "available",
-    note: "API completa mais kof.strings: escapeJson/unescapeHtml, conversores de palavra (toCamel/Pascal/Snake/Kebab), isAlpha/isNumeric, pad/repeat/capitalize, portados para os 5 alvos. Padrões complexos ficam com o Kof.expr.",
+    note: "API completa mais kof.strings: escapeJson/unescapeHtml, conversores de palavra (toCamel/Pascal/Snake/Kebab), isAlpha/isNumeric, pad/repeat/capitalize, portados para os 5 alvos. Desde a RC-3, matches/replaceAll/replaceFirst rodam nos alvos completos via motor regex em Kof puro (REGEX001/REGEX002 no dialeto); STR003 resta só para getBytes. Padrões complexos ficam com o Kof.expr.",
   },
   {
     name: "padrões de texto (Kof.expr)",
     status: "available",
-    note: "DSL declarativa (0.7.3): classes semânticas (letter/digit/whitespace/word/hex), quantificadores, âncoras e composição por referência, com captures de campos tipados. Roda byte-idêntico ao oráculo nos 4 backends; recusas EXPR001 a EXPR004, nunca fallback. Não é regex: descreve a intenção do padrão, e os membros regex da String seguem gated por STR003.",
+    note: "DSL declarativa (0.7.3): classes semânticas (letter/digit/whitespace/word/hex), quantificadores, âncoras e composição por referência, com captures de campos tipados. Roda byte-idêntico ao oráculo nos 4 backends; recusas EXPR001 a EXPR004, nunca fallback. Não é regex: descreve a intenção do padrão; desde a RC-3 os membros regex da String e o validation.matches dinâmico têm motor próprio em Kof puro (REGEX001/REGEX002).",
   },
   {
     name: "arquivos (kof.io)",
@@ -68,7 +68,7 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "HTTP (kof.web)",
     status: "available",
-    note: "JVM: web.app(), rotas com path params, servidor embutido, TLS com SNI multi-host, hot-reload de certificado, ACME DNS-01 (WEB008 fora da JVM), mTLS com CA própria, limite de corpo por app (413), app.security() com rate-limit/CORS/headers/session/CSRF/auth/RBAC, OAuth2, WebSocket (app.ws) e SSE (app.sse). KofJS: KofJsWebServer raw-socket com HTTP, SSE, WebSocket e TLS na mesma porta; app.ws fechou na RC-1 (#1158); SNI/mTLS seguem WEB002. Native x86-64: HTTP/1.1 em asm com keep-alive, pipelining, path params :id, status/headerSet, SSE (WEB003) e WebSocket (WEB004) desde a RC-1 (#1159); TLS/mTLS seguem WEB002 e o cross riscv64/aarch64 recusa com NAT007. Hardening de headers é opt-in (#1112); app.listen(host, port) liga numa única interface e remoteAddr() lê o peer (#1110, #1114).",
+    note: "JVM: web.app(), rotas com path params, servidor embutido, TLS com SNI multi-host, hot-reload de certificado, ACME DNS-01 (WEB008 fora da JVM), mTLS com CA própria, limite de corpo por app (413), app.security() com rate-limit/CORS/headers/session/CSRF/auth/RBAC, OAuth2, WebSocket (app.ws) e SSE (app.sse). KofJS: KofJsWebServer raw-socket com HTTP, SSE, WebSocket e TLS na mesma porta; app.ws fechou na RC-1 (#1158) e SNI, mTLS e reloadTls fecharam na RC-3 (#1159); WEB002 resta só no TLS Native. Native x86-64: HTTP/1.1 em asm com keep-alive, pipelining, path params :id, status/headerSet, SSE (WEB003) e WebSocket (WEB004) desde a RC-1 (#1159); TLS/mTLS seguem WEB002 e o cross riscv64/aarch64 recusa com NAT007. Hardening de headers é opt-in (#1112); app.listen(host, port) liga numa única interface e remoteAddr() lê o peer (#1110, #1114).",
   },
   {
     name: "banco de dados (kof.db)",
@@ -98,7 +98,7 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "matemática (kof.math)",
     status: "available",
-    note: "Núcleo Double com paridade byte-idêntica nos alvos. floor/ceil e os escalares dabs/dmin/dmax/dclamp/dsign rodam no Native desde a 0.8.0; a trig no Native recusa MATH001. WASI tem floor/ceil e trig fdlibm.",
+    note: "Núcleo Double com paridade byte-idêntica nos alvos. floor/ceil e os escalares dabs/dmin/dmax/dclamp/dsign rodam no Native desde a 0.8.0; desde a RC-3 a trig (sin/cos/tan/asin/acos/atan/atan2) roda nos três nativos por shims libm, com toRadians/toDegrees pelas constantes do JDK (MATH001 aposentado). WASI tem floor/ceil e trig fdlibm.",
   },
   {
     name: "interface (kof.ui)",
@@ -113,12 +113,12 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "validação (kof.validation)",
     status: "available",
-    note: "30+ predicados (required, isEmail, isUrl, inRange, isCpf/Cnpj/Cep, isIpv4/Ipv6/Mac, Luhn, formatadores BR) com violação VAL001. matches no Native recusa VAL001 para padrão dinâmico desde a 0.7.3; padrão literal compila.",
+    note: "30+ predicados (required, isEmail, isUrl, inRange, isCpf/Cnpj/Cep, isIpv4/Ipv6/Mac, Luhn, formatadores BR) com violação VAL001. Desde a RC-3, matches com padrão dinâmico roda nos alvos completos (regex em Kof puro no JS/Native; VAL001 aposentado ali, slices MCU mantêm a recusa honesta); dialeto com REGEX001/REGEX002.",
   },
   {
     name: "observabilidade (kof.observability)",
     status: "available",
-    note: "health/readiness/liveness, contadores e gauges, requestId e correlationId nos três targets.",
+    note: "health/readiness/liveness, contadores e gauges, requestId e correlationId nos três targets; desde a RC-3, export OTLP/JSON nativo em asm (OBS003 aposentado) e propagação W3C Trace Context (libs/otel/TraceContext.kf: traceparent/parseTraceparent).",
   },
   {
     name: "concorrência (spawn)",
@@ -138,7 +138,7 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "gRPC (kof.grpc)",
     status: "available",
-    note: "Cliente unary em Kof puro (0.7.3): wire format protobuf verificado contra vetores do protoc real, HPACK, HTTP/2 e o ciclo unary completo (GrpcInteropE2ETest). Codec/frame/HPACK rodam em todo alvo; o dial depende dos sockets da JVM. Gaps GRPC001 a GRPC008 (compressão, Huffman, streaming, TLS, flow control).",
+    note: "Cliente unary em Kof puro (0.7.3): wire format protobuf verificado contra vetores do protoc real, HPACK, HTTP/2 e o ciclo unary completo (GrpcInteropE2ETest). Na RC-3, fatia 1 do servidor: h2c em Kof puro com unary + server streaming (libs/grpc/Server.kf, GrpcServerE2ETest 1/1) e streamCall/collectAll no cliente; pendentes app.grpc, geração de código a partir de .proto e interop de referência no lado servidor. Codec/frame/HPACK rodam em todo alvo; o dial depende dos sockets da JVM. Gaps nomeados GRPC001 a GRPC008 (ex.: compressão GRPC002, Huffman GRPC004, flow control GRPC005).",
   },
   {
     name: "mensageria (kof.mq)",
@@ -188,7 +188,7 @@ const capabilities: { name: string; status: Status; note: string }[] = [
   {
     name: "mídia (kof.media)",
     status: "available",
-    note: "Image (PNG/JPEG/GIF/BMP), Audio/Mic (WAV), Video (metadados MP4/MOV + streaming) e app.serveDir com Range requests (206/416) na JVM; MEDIA001 no Native e no JS.",
+    note: "Image (PNG/JPEG/GIF/BMP), Audio/Mic (WAV), Video (metadados MP4/MOV + streaming) e app.serveDir com Range requests (206/416) na JVM; na RC-3 o KofJS ganhou as pontes host (ImageIO/WAV/MP4/mic e estáticos confinados com Range). Nos nativos, Video e Audio rodam e faltam Image (MEDIA001), Mic (MEDIA003) e app.serveDir (WEB005).",
   },
   {
     name: "supervisão OTP (kof.supervisor)",

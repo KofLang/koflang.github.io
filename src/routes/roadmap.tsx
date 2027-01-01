@@ -73,7 +73,7 @@ function RoadmapPage() {
         index="02"
         eyebrow="Versionamento"
         title="MAJOR.MINOR.PATCH, e o pontinho da vergonha."
-        lead="A regra é simples: major releases > major fixes > bugfixes. Da 0.1.0 (25/08) à linha atual, cada MINOR abriu superfície nova e cada PATCH estabilizou. A 0.9.0 (25/12) zerou os 1.0-blocks e a linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas."
+        lead="A regra é simples: major releases > major fixes > bugfixes. Da 0.1.0 (25/08) à linha atual, cada MINOR abriu superfície nova e cada PATCH estabilizou. A 0.9.0 (25/12) zerou os 1.0-blocks e a linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas; em 01/01, a 1.0.0-RC-3 saiu como pré-release datada nas quatro plataformas."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="rounded-md border border-border bg-surface p-5">
@@ -94,7 +94,9 @@ function RoadmapPage() {
               (3ª tentativa de CI), 0.6.10 (flake do harness, root-caused) e 0.7.1 (bug de
               sequenciamento da chain). A 0.9.0 saiu como pré-release em 25/12 e o corte final não
               pré-release em 31/12 nas 4 plataformas. A 1.0.0-RC-1 fechou em 31/12 no run{" "}
-              <span className="font-mono">52900021692</span>, direto da main.
+              <span className="font-mono">52900021692</span>, direto da main; a 1.0.0-RC-3 saiu em
+              01/01 como pré-release datada no run <span className="font-mono">53183289352</span>,
+              com o lab em <span className="font-mono">VERSION 1.0.0-RC-3</span>.
             </p>
             <a
               className="mt-4 inline-block font-mono text-xs uppercase tracking-widest text-signal hover:underline"

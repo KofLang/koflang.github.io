@@ -72,16 +72,17 @@ $ kof serve app.kf --port 8080`}
               <span className="font-mono">app.security()</span> (rate-limit/CORS/CSRF/auth/RBAC) e
               OAuth2 resource server na JVM. No KofJS, o servidor é o{" "}
               <span className="font-mono">KofJsWebServer</span> raw-socket (HTTP, SSE, WebSocket e
-              TLS numa porta), com <span className="font-mono">app.ws</span> fechado na RC-1
-              (#1158). No Native x86-64, HTTP/1.1 asm com keep-alive, pipelining,{" "}
-              <span className="font-mono">app.sse</span> (WEB003) e{" "}
+              TLS numa porta), com <span className="font-mono">app.ws</span> fechado na RC-1 (#1158)
+              e SNI, mTLS e reloadTls fechados na RC-3 (#1159). No Native x86-64, HTTP/1.1 asm com
+              keep-alive, pipelining, <span className="font-mono">app.sse</span> (WEB003) e{" "}
               <span className="font-mono">app.ws</span> (WEB004) desde a RC-1 (#1159), rota por
               segmento com <span className="font-mono">:id</span>,{" "}
               <span className="font-mono">status()</span> e{" "}
-              <span className="font-mono">headerSet</span>. Residuais: TLS/mTLS no Native e no KofJS
-              (WEB002), servidor inteiro no cross riscv64/aarch64 (NAT007) e ACME fora da JVM
-              (WEB008). JSON tipado (<span className="font-mono">json.decode&lt;User&gt;</span>) nos
-              três targets.
+              <span className="font-mono">headerSet</span>. Residuais: TLS/mTLS no Native (WEB002),
+              servidor inteiro no cross riscv64/aarch64 (NAT007), ACME fora da JVM (WEB008) e{" "}
+              <span className="font-mono">http.insecure()</span> que mantém HTTP002 por desenho.
+              JSON tipado (<span className="font-mono">json.decode&lt;User&gt;</span>) nos três
+              targets.
               <br />
               Desde a 0.7.3: <span className="font-mono">remoteAddr()</span>,{" "}
               <span className="font-mono">app.listen(host, port)</span>,{" "}
@@ -92,9 +93,11 @@ $ kof serve app.kf --port 8080`}
               Cliente gRPC unary em Kof puro sobre os sockets do{" "}
               <span className="font-mono">kof.net</span>: wire format protobuf verificado contra a
               stack real (grpcio), HPACK literal, HTTP/2 (preface/SETTINGS/HEADERS/DATA) e o ciclo
-              unary completo provado por E2E. Codec, frame e HPACK rodam em todo alvo; só o dial
-              precisa dos sockets da JVM. Gaps nomeados (GRPC001–GRPC008: compressão, Huffman,
-              streaming, TLS, flow control), nunca fallback silencioso.
+              unary completo provado por E2E; na RC-3 chegou a fatia 1 do servidor h2c em Kof puro
+              (unary + server streaming). Codec, frame e HPACK rodam em todo alvo; só o dial precisa
+              dos sockets da JVM. Pendentes: app.grpc, geração de código a partir de .proto e
+              interop de referência no lado servidor. Gaps nomeados GRPC001–GRPC008 (compressão,
+              Huffman, flow control, TLS), nunca fallback silencioso.
             </Card>
           </div>
         </div>
@@ -104,7 +107,7 @@ $ kof serve app.kf --port 8080`}
         index="03"
         eyebrow="Objetivo"
         title="Frontend, backend, database, auth, messaging e async com pouquíssimos arquivos de código de negócio."
-        lead="Esse é o objetivo de longo prazo da plataforma, e ele ainda não está entregue. O que existe hoje: backends JVM e Native estáveis, servidor web real na JVM (com OAuth2 + app.security), servidor no KofJS (TLS desde a 0.9.0 e WebSocket desde a RC-1) e HTTP/1.1 asm no Native (keep-alive, pipelining, SSE e WebSocket no x86-64), com gaps residuais nomeados (WEB002/WEB003/WEB004)."
+        lead="Esse é o objetivo de longo prazo da plataforma, e ele ainda não está entregue. O que existe hoje: backends JVM e Native estáveis, servidor web real na JVM (com OAuth2 + app.security), servidor no KofJS (TLS desde a 0.9.0, WebSocket desde a RC-1 e SNI/mTLS desde a RC-3) e HTTP/1.1 asm no Native (keep-alive, pipelining, SSE e WebSocket no x86-64), com gaps residuais nomeados (WEB002 no Native e NAT007 no cross)."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card title="HTTP deve ser simples" status="available" />

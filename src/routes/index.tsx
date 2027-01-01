@@ -106,7 +106,7 @@ const targets: {
   {
     name: "Native (x86_64)",
     status: "available",
-    desc: "Binários ELF com GC próprio (free-list + mark-sweep, auto-collect ligado); hello em 32,5 KB. FFI com callbacks por trampoline; HTTP/1.1 com keep-alive, pipelining, SSE (WEB003) e WebSocket (WEB004) desde a RC-1.",
+    desc: "Binários ELF com GC próprio (free-list + mark-sweep, auto-collect ligado); hello em 32,5 KB. FFI com callbacks por trampoline; HTTP/1.1 com keep-alive, pipelining, SSE (WEB003) e WebSocket (WEB004) desde a RC-1; TLS/mTLS seguem WEB002.",
     pipeline: `Kof
   ↓
  Kof IR
@@ -118,7 +118,7 @@ const targets: {
   {
     name: "Native (RISC-V/ARM64)",
     status: "available",
-    desc: "Targets nativos riscv64 (native.risc) e aarch64 (native.arm) com codegen em asm puro + qemu: JSON, spawn/await, String, io, db/orm (SQLite), canais e callbacks FFI via trampoline. kof.media é JVM-only (MEDIA001/003) e o servidor web recusa NAT007.",
+    desc: "Targets nativos riscv64 (native.risc) e aarch64 (native.arm) com codegen em asm puro + qemu: JSON, spawn/await, String, io, db/orm (SQLite), canais e callbacks FFI via trampoline. Nos nativos, Video e Audio de kof.media rodam e Image/Mic seguem MEDIA001/003 (app.serveDir é WEB005); o servidor web recusa NAT007.",
     pipeline: `Kof
   ↓
  Kof IR
@@ -140,7 +140,7 @@ const targets: {
   {
     name: "Web (KofJS)",
     status: "available",
-    desc: "O mesmo frontend e a mesma Kof IR geram ES Modules (ECMAScript 2022+) executados na engine JS embarcada (GraalJS). Concorrência real via async/await (CONC003), servidor web próprio (KofJsWebServer raw-socket com HTTP, SSE, WebSocket e TLS na mesma porta; app.ws desde a RC-1, #1158), Long como BigInt.",
+    desc: "O mesmo frontend e a mesma Kof IR geram ES Modules (ECMAScript 2022+) executados na engine JS embarcada (GraalJS). Concorrência real via async/await (CONC003), servidor web próprio (KofJsWebServer raw-socket com HTTP, SSE, WebSocket e TLS na mesma porta; app.ws desde a RC-1, #1158; SNI, mTLS e reloadTls desde a RC-3, #1159), Long como BigInt.",
     pipeline: `Kof
   ↓
  KofJS
@@ -282,7 +282,7 @@ function HomePage() {
         <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p className="mono-label flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-signal">v1.0.0-RC-1</span>
+              <span className="text-signal">v1.0.0-RC-3</span>
               <span aria-hidden="true">·</span>
               <span>em desenvolvimento ativo</span>
               <span aria-hidden="true">·</span>
@@ -659,7 +659,7 @@ main() {
         index="10"
         eyebrow="Web"
         title="Construa uma aplicação web sem construir antes um ecossistema de frameworks."
-        lead="kof.web existe na JVM: rotas, middleware, JSON tipado, WebSocket/SSE, TLS de produção e servidor HTTP embutido no runtime, sem Spring, sem servlet container, sem annotations. Na RC-1 o servidor nativo x86-64 ganhou SSE (WEB003) e WebSocket (WEB004), e o KofJS fechou app.ws (#1158)."
+        lead="kof.web existe na JVM: rotas, middleware, JSON tipado, WebSocket/SSE, TLS de produção e servidor HTTP embutido no runtime, sem Spring, sem servlet container, sem annotations. Na RC-1 o servidor nativo x86-64 ganhou SSE (WEB003) e WebSocket (WEB004) e o KofJS fechou app.ws (#1158); na RC-3 o KofJS ganhou SNI, mTLS e reloadTls (#1159), enquanto o Native ainda espera TLS/mTLS (WEB002) e o servidor no cross riscv64/aarch64 (NAT007)."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeBlock
@@ -762,7 +762,7 @@ Biblioteca padrão`}</Ascii>
         index="13"
         eyebrow="Ferramentas"
         title="Uma linguagem deve vir com as suas ferramentas."
-        lead="Compilador, CLI, LSP, testes, debugger, benchmarks, formatador, empacotador e editor acompanham a linguagem. O gerenciador de pacotes já é MVP (kof deps); o registry completo ainda é futuro."
+        lead="Compilador, CLI, LSP, testes, debugger, benchmarks, formatador, empacotador e editor acompanham a linguagem. O kof deps resolve libs Java via Maven Central e pacotes owner/repo com proveniência e SHA-256SUMS; o kof deploy --publish publica no GitHub Releases (RC-3)."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeBlock
@@ -819,9 +819,10 @@ $ kof version`}
               Parser real (KofFormatter), idempotente. <span className="font-mono">kof fmt -w</span>{" "}
               reescreve no lugar.
             </Card>
-            <Card title="Gerenciador de pacotes (MVP)" status="available">
-              <span className="font-mono">kof deps</span>: MVP com kofdeps, Maven Central e{" "}
-              <span className="font-mono">--deps</span>.
+            <Card title="Gerenciador de pacotes" status="available">
+              <span className="font-mono">kof deps</span> resolve Maven Central e pacotes{" "}
+              <span className="font-mono">owner/repo</span> com proveniência e SHA-256SUMS;{" "}
+              <span className="font-mono">kof deploy --publish</span> publica no GitHub Releases.
             </Card>
           </div>
         </div>
@@ -917,7 +918,7 @@ $ kof version`}
         index="16"
         eyebrow="Roadmap"
         title="Sem datas falsas. Apenas estado."
-        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos, alimentado pelo estado real do repositório. A linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas (Latest em macos-x86_64) e zero 1.0-blocks; o exit gate segue aberto com 4 issues 1.0-outside e 5 known-bugs vivos, e a RC-2 está no lab desde 01/01."
+        lead="O roadmap mostra o que existe, o que está sendo construído e para onde vamos, alimentado pelo estado real do repositório. A linha 1.0 está na RC-3: pré-release datada em 01/01 nas quatro plataformas, zero known-bugs vivos e 2 issues 1.0-blocks abertas (#1159, #1163); o exit gate segue aberto e a auto-hospedagem ficou fora da 1.0 por decisão da mantenedora."
       >
         <div className="grid items-start gap-4 lg:grid-cols-3">
           <Card title="Concluído" status="available">

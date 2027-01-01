@@ -39,7 +39,7 @@ function AboutPage() {
         index="01"
         eyebrow="About"
         title="Estamos construindo uma linguagem de verdade."
-        lead="Kof é uma linguagem de programação geral, fortemente tipada e estaticamente tipada, com compilador próprio, Kof IR e múltiplos backends. A primeira estável (0.1.0) saiu em 25/08; a 0.9.0 zerou os 1.0-blocks em 25/12 e a linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas. Este site acompanha o estado real do repositório, sem promessa vazia."
+        lead="Kof é uma linguagem de programação geral, fortemente tipada e estaticamente tipada, com compilador próprio, Kof IR e múltiplos backends. A primeira estável (0.1.0) saiu em 25/08; a 0.9.0 zerou os 1.0-blocks em 25/12 e a linha 1.0 abriu em 31/12 com a 1.0.0-RC-1 nas quatro plataformas e a 1.0.0-RC-3 saiu em 01/01 como pré-release datada. Este site acompanha o estado real do repositório, sem promessa vazia."
       >
         <blockquote className="rounded-md border-l-2 border-signal bg-surface p-5 text-base leading-relaxed">
           Algumas pessoas olham para um problema e escrevem uma biblioteca. Outras escrevem um

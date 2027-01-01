@@ -1,11 +1,27 @@
 /**
  * kof-changelog — histórico versão a versão curado a partir do
- * CHANGELOG.md / CHANGELOG.pt_BR.md oficiais em KofLang/Kof4j (0.0.3 → 1.0.0-RC-1).
+ * CHANGELOG.md / CHANGELOG.pt_BR.md oficiais em KofLang/Kof4j (0.0.3 → 1.0.0-RC-3).
  * Uma entrada por release documentada; `items` são resumos fiéis dos registros
  * da seção (os registros completos vivem no changelog do repositório).
  */
 
 export const KOF_CHANGELOG: ChangelogRelease[] = [
+  {
+    version: "1.0.0-RC-3",
+    date: "01/01",
+    tag: "pré-release",
+    items: [
+      "terceiro corte da linha RC: pré-release datada `kof-1.0.0-RC-3+2027.01.01-*` publicada em 01/01 nas 4 plataformas (linux-x86_64, macos-arm64, macos-x86_64, windows-x86_64; Release run `53183289352`); VERSION 1.0.0-RC-3 no lab (`a451fdeb0`); o selo Latest segue em `kof-1.0.0-RC-1-macos-x86_64`",
+      "D-1.0-SCOPE-CLOSE (ordem da mantenedora, 01/01): 100% das abas Em desenvolvimento e Planejado do site viram superfície 1.0, prevalecendo sobre D-1.0-EDGES e a cláusula RC-sem-feature-nova; #1159, #1160, #1162 e #1163 reclassificadas 1.0-blocks; a auto-hospedagem (B6) fica fora da 1.0 e segue em `future/PLAN-BOOTSTRAP`",
+      "known-bugs vivos 5 → 0: §755, §756, §757 e §761 corrigidos (bateria AV1/AVIF 58 classes verde: CDF de partição de borda adaptada, paleta-como-predição, chroma relativo ao tile, caso skip conforme) e §1182 corrigido (a admissão WASI aceita chamadas fora de `_start`)",
+      "A3 contrato 1.0 da stdlib congelado (37 namespaces / 332 membros / 324 assinaturas); A4 debugger verificado 52/52 (JS mantém a recusa honesta); A6 KofJS com SNI, mTLS e reloadTls; A11 decompiler 251/251 + PostDom 6/6; A12 trig no Native (MATH001 aposentado); A13 regex em Kof puro no JS/Native (VAL001 aposentado ali; STR003 só para getBytes)",
+      "A9/A10 completos e #1160 fechada: FFI JS Handle 'H'/'PH', resolução portátil de libs por alvo, pcap com sondas offline, distribuições poisson/geometric, BAM em Kof puro, SVG, BLAS copy-out e key-store 5.2 (`keys.*` sobre JCA, D-KEYS-STORE-0101); A14 fatia JS: kof.media e `app.serveDir` com Range no KofJS",
+      "B1 Language Reference re-sincronizada à linha 1.0.0-RC; B2 conformidade lote 5 (107 casos travados, gate rc=0); B5 OTel OTLP/JSON nativo + traceparent W3C (OBS003 aposentado); B7/B8 verificados e #1162 fechada (MCU/riscv32 + Cortex-M 40/40 sob qemu; `kof deps` + `kof deploy --publish`, 46 testes)",
+      "B4 fatia 1: servidor gRPC h2c em Kof puro com unary + server streaming (`libs/grpc/Server.kf`, `GrpcServerE2ETest` 1/1); pendentes `app.grpc`, geração de código a partir de `.proto` e interop com stack de referência no lado servidor",
+      "#1276 corrigida (`kof test` JVM divide suítes acima de 50 testes em chunks, LargeTestSuiteE2ETest 5/5); M-7 workflow nos runners macOS do GitHub Actions (74/78 em macos-15 x86_64 e macos-latest arm64; 4 testes host-ELF nomeados)",
+      "estado honesto na publicação: 2 1.0-blocks abertos (#1159: kof.web no Native sem TLS/mTLS WEB002 e cross sem servidor NAT007; #1163: full web platform, gRPC restante e auto-hospedagem adiada); zero known-bugs vivos; o exit gate da 1.0 segue aberto (D-1.0-STABILITY-100)",
+    ],
+  },
   {
     version: "1.0.0-RC-1",
     date: "31/12",

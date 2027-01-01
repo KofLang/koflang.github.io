@@ -106,9 +106,10 @@ Executable`}</Ascii>
             concorrência real via async/await/Promise (CONC003) já funcionam. No servidor web, o{" "}
             <span className="font-mono">KofJsWebServer</span> raw-socket serve HTTP, SSE, WebSocket
             e TLS numa porta: rotas, listen, helpers de contexto (WEB001-T1) e SSE handler-scoped
-            estão fechados, TLS desde a 0.9.0 e <span className="font-mono">app.ws</span>{" "}
-            (WebSocket) desde a RC-1 (#1158). Residuais: SNI/mTLS (WEB002) e os limites declarados
-            do SSE single-thread (WEB003). A plataforma web no browser é a próxima fase.
+            estão fechados, TLS desde a 0.9.0, <span className="font-mono">app.ws</span> (WebSocket)
+            desde a RC-1 (#1158) e SNI, mTLS e reloadTls desde a RC-3 (#1159). Residuais: os limites
+            declarados do SSE single-thread (WEB003). Kof.media e app.serveDir com Range rodam no JS
+            desde a RC-3. A plataforma web no browser é a próxima fase.
           </Card>
 
           <Card title="Native: riscv64 / aarch64" status="available">
@@ -117,10 +118,11 @@ Executable`}</Ascii>
               <span className="font-mono">native.arm</span> (aarch64): codegen real em asm puro +
               stdlib sob qemu (JSON, HTTP, spawn/await, String, io, db com SQLite real no cross
               desde 15/09, orm, GC/dtoa/canais). MySQL/MariaDB wire só no x86-64: o cross recusa
-              DB001 com honestidade, assim como schemes sem wire. kof.media é JVM-only
-              (MEDIA001/003). Três defeitos de reclaim do GC cross corrigidos em 11/10 (§602);
-              callbacks FFI cross via trampoline (mesma fonte roda JVM, riscv64 e aarch64
-              byte-for-byte). MCU/riscv32 segue fora da superfície 1.0 (#1162).
+              DB001 com honestidade, assim como schemes sem wire. kof.media: Video e Audio rodam;
+              Image e Mic seguem MEDIA001/003 e app.serveDir é WEB005. Três defeitos de reclaim do
+              GC cross corrigidos em 11/10 (§602); callbacks FFI cross via trampoline (mesma fonte
+              roda JVM, riscv64 e aarch64 byte-for-byte). MCU/riscv32 e Cortex-M: 40/40 sob qemu
+              (issue #1162 fechada em 01/01).
             </p>
             <Ascii className="mt-4">{`Kof IR
   ↓
@@ -135,7 +137,7 @@ Executable`}</Ascii>
             <p>
               Um terceiro shell nativo: <span className="font-mono">native.mac</span> (MACOS_X64)
               entrou na matriz na lab em 03/12 e saiu na release 0.9.0 (25/12); o{" "}
-              <span className="font-mono">kof-cli-1.0.0-RC-1.jar</span> do macOS x86_64 carrega o
+              <span className="font-mono">kof-cli-1.0.0-RC-3.jar</span> do macOS x86_64 carrega o
               target. A execução de um programa compilado para native.mac em hardware Apple segue{" "}
               <strong>Em desenvolvimento</strong> (M-7). O target compartilha o mesmo emissor x86-64
               e costura <span className="font-mono">kof_plat_*</span> com o perfil Mach-O +
@@ -145,7 +147,9 @@ Executable`}</Ascii>
               fora de um host Apple recusa pelo nome. A face arm64 já é traduzida e montada como
               Mach-O arm64 pela toolchain zig; linkar e rodar pedem a costura arm64 primeiro. No
               perfil macOS: FFI/extern recusam com NATIVE006 e DB/ORM com DB001; concorrência, pow e
-              sockets funcionam pela libSystem.
+              sockets funcionam pela libSystem. O workflow M-7 roda a bateria nativa nos runners
+              macOS do GitHub Actions (macos-15 x86_64 e macos-latest arm64): 74/78 em cada, com 4
+              testes host-ELF nomeados.
             </p>
           </Card>
 

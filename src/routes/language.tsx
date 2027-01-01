@@ -169,7 +169,7 @@ main() {
             "FFI extern com callbacks (trampoline no Native, 0.6.0)",
             "language specification (docs/language-reference/)",
             "elvis `a ?: b` (#1108, RC-1)",
-            "conformance suite formal (gate check_conformance_1_0.sh; cobertura em desenvolvimento)",
+            "conformance suite formal (gate check_conformance_1_0.sh; 107 casos travados, gate rc=0)",
           ].map((f) => {
             const isAvailable = !f.includes("em desenvolvimento");
             const status: "available" | "in-development" = isAvailable
@@ -209,7 +209,7 @@ main() {
         index="06"
         eyebrow="Changelog"
         title="Cada versão, colapsável."
-        lead="O histórico completo da linguagem, uma versão por bloco, da 0.0.3 (21/08) à 1.0.0-RC-1. Cada bloco resume os registros documentados da seção correspondente no changelog oficial; o detalhe item a item vive no repositório."
+        lead="O histórico completo da linguagem, uma versão por bloco, da 0.0.3 (21/08) à 1.0.0-RC-3. Cada bloco resume os registros documentados da seção correspondente no changelog oficial; o detalhe item a item vive no repositório."
       >
         <div className="space-y-2">
           {KOF_CHANGELOG.map((release) => (

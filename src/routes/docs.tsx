@@ -98,8 +98,10 @@ $ kof version`}
               reescreve no lugar.
             </Card>
             <Card title="Gerenciador de pacotes" status="available">
-              MVP com <span className="font-mono">kof deps</span>; o registry além do MVP está em
-              construção (#1162).
+              <span className="font-mono">kof deps</span> resolve Maven Central e pacotes{" "}
+              <span className="font-mono">owner/repo</span> com proveniência e SHA-256SUMS;{" "}
+              <span className="font-mono">kof deploy --publish</span> publica no GitHub Releases
+              (RC-3).
             </Card>
           </div>
         </div>

@@ -61,11 +61,11 @@ function DownloadPage() {
           ))}
         </div>
         <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          Os downloads apontam para as releases oficiais no GitHub. A 1.0.0-RC-1 saiu em 31/12 nas
-          quatro plataformas (linux-x86_64, macos-arm64, macos-x86_64 e windows-x86_64) como release
-          não-pré-release, com o selo Latest em kof-1.0.0-RC-1-macos-x86_64. A 0.9.0 também está
-          completa nas quatro plataformas desde 31/12. Nenhum link de build inexistente é publicado
-          aqui.
+          Os downloads apontam para as releases oficiais no GitHub. A 1.0.0-RC-1 (31/12) segue como
+          Latest em kof-1.0.0-RC-1-macos-x86_64; a 1.0.0-RC-3 saiu em 01/01 como pré-release datada
+          (kof-1.0.0-RC-3+2027.01.01-*) nas quatro plataformas (linux-x86_64, macos-arm64,
+          macos-x86_64 e windows-x86_64). A 0.9.0 também está completa nas quatro plataformas desde
+          31/12. Nenhum link de build inexistente é publicado aqui.
         </p>
         <CodeBlock
           className="mt-6"
@@ -157,7 +157,7 @@ function DownloadPage() {
           showLineNumbers={false}
           code={`$ kof info
 
-Kof 1.0.0-RC-1
+Kof 1.0.0-RC-3
 Release channel: release-candidate
 Tooling API: 21
 OS: linux
