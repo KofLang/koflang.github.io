@@ -29,7 +29,6 @@ export const Route = createFileRoute("/kof-editor")({
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://koflang.github.io/kof-editor" },
-      { property: "og:image", content: "https://koflang.github.io/kof.png" },
     ],
     links: [{ rel: "canonical", href: "https://koflang.github.io/kof-editor" }],
   }),

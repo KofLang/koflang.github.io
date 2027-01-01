@@ -12,6 +12,9 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Footer, Header } from "@/components/kof/SiteChrome";
 
+const OG_IMAGE_ALT =
+  "Kof — Uma linguagem. Um compilador. Vários mundos. JVM, Native, Script e Web.";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -101,10 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: "https://koflang.github.io/" },
       { property: "og:site_name", content: "Kof" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: "https://koflang.github.io/kof.png" },
+      { property: "og:image", content: "https://koflang.github.io/og.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Kof — linguagem de programação" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
 
       // Twitter / X Card
       { name: "twitter:card", content: "summary_large_image" },
@@ -116,7 +119,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Linguagem moderna, estaticamente tipada, compilada para JVM, Native, Script e Web. Menos código. Mais intenção.",
       },
-      { name: "twitter:image", content: "https://koflang.github.io/kof.png" },
+      { name: "twitter:image", content: "https://koflang.github.io/og.png" },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [
       {

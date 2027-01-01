@@ -19,7 +19,6 @@ export const Route = createFileRoute("/roadmap")({
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://koflang.github.io/roadmap" },
-      { property: "og:image", content: "https://koflang.github.io/kof.png" },
     ],
     links: [{ rel: "canonical", href: "https://koflang.github.io/roadmap" }],
   }),
